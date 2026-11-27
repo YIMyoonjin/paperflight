@@ -71,6 +71,7 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 #skfx::after{content:'';position:absolute;inset:0} /* v1.21 대표 「금색 효과는 없애」: 부스터 금색 테두리 뺌(흰 속도선만) */
 #skfx.boost{animation:skin .35s ease-out forwards,skpulse .18s linear .35s infinite}
 #skfx.rise{animation:skflash .7s ease-out forwards}#skfx.rise::after{box-shadow:inset 0 -90px 90px -20px rgba(120,210,255,.85)}
+#skfx.gust{animation:skflash .9s ease-out forwards}
 #skfx.dash{animation:skflash .45s ease-out forwards}#skfx.dash::after{box-shadow:inset 0 0 70px 14px rgba(120,210,255,.8)}
 @keyframes skin{0%{opacity:0;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 @keyframes skpulse{0%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}100%{opacity:.85;transform:scale(1)}}
@@ -216,6 +217,90 @@ h2.sec{font-size:18px;margin:2px 0 0}
 .card .ac button.acb:disabled{background:#4a5288;color:#c9d3ff}
 .card.arcade #bBack{background:#fff;color:#1d2340;border-color:#0d1020;box-shadow:4px 4px 0 #0d1020}
 .next img,.next canvas{width:56px;height:56px;flex:none;border-radius:8px;border:2px solid var(--ink);object-fit:cover;background:#9ed8f7}
+/* v1.54 첫 메뉴: 스쿼드 버스터즈 느낌 살짝(통통한 광택 버튼·굵은 남색 테두리·위 자원 캡슐) + 파코컵 체크 배경 */
+#menu{flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;overflow:auto;
+  background:repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,transparent 0 50%) 0 0/44px 44px,linear-gradient(#4cb6ff,#2f6fe0 55%,#3b3fc4)}
+#menu .mtop{width:100%;max-width:420px;display:flex;align-items:center;gap:8px;flex:none;padding-top:4px}
+#menu .cap{position:relative;flex:1;min-width:0;height:30px;margin-left:14px;background:rgba(18,28,80,.55);border:3px solid #16205a;border-radius:16px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px 0 20px;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+#menu .cap:first-child{flex:1.4}
+#menu .cap i{position:absolute;left:-16px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc928 60%,#e08a00);border:3px solid #16205a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;color:#16205a;box-shadow:0 2px 0 #16205a}
+#menu .cap b{font-family:var(--display);font-weight:400;font-size:18px;color:#fff;text-shadow:0 2px 0 #16205a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#menu .gear{flex:none;width:44px;height:44px;border-radius:14px;border:3px solid #16205a;background:linear-gradient(#e3eeff,#93b6ec);color:#16205a;font-size:24px;line-height:1;padding:0;box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(0,0,0,.18),0 4px 0 #16205a;cursor:pointer}
+#menu .gear:active{transform:translateY(3px);box-shadow:0 1px 0 #16205a}
+#menu .card{flex:none;background:none;border:0;box-shadow:none;padding:4px 0 8px;max-width:420px;max-height:none;overflow:visible;gap:12px;color:#fff}
+#menu .logo{text-align:center;font-size:44px;line-height:.95;color:#ffd84a;-webkit-text-stroke:2px #16205a;paint-order:stroke fill;text-shadow:0 5px 0 #16205a,0 9px 0 rgba(0,0,0,.2);transform:rotate(-3deg);margin:8px 0 2px}
+#menu .logo span{display:block;font-size:28px;color:#fff}
+#menu .logo img{height:62px;width:auto;vertical-align:-10px;margin-right:2px;rotate:-14deg;filter:drop-shadow(0 4px 0 #16205a)} /* v1.54 대표 「종이는 우리 종이비행기 아이콘으로, 떴다떴다 비행기로 보이게」 */
+#menu .cap i.tx{font-family:var(--display);font-size:12px;letter-spacing:-.5px} /* 대표 「트로피는 뭐야? 우리 트로피 없는데」→ 최고 기록 표시는 글자로 */
+#menu .mmap{position:relative;flex:none;border:4px solid #fff;border-radius:20px;box-shadow:0 0 0 3px #16205a,0 7px 0 3px #16205a;overflow:hidden;aspect-ratio:16/9;background:#9ed8f7;margin:0 3px}
+#menu .mmap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#menu .mmap::after{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(14,22,70,.8))}
+#menu .mmap em{position:absolute;z-index:1;top:8px;left:8px;font-style:normal;font-family:var(--display);font-size:15px;color:#16205a;background:#ffd84a;border:3px solid #16205a;border-radius:10px;padding:0 8px;box-shadow:0 3px 0 #16205a}
+#menu .mmap em b{font-weight:400;font-family:inherit;font-size:inherit}
+#menu .mmap strong{position:absolute;z-index:1;left:12px;bottom:22px;font-family:var(--display);font-weight:400;font-size:26px;color:#fff;text-shadow:0 3px 0 #16205a,0 0 6px rgba(14,22,70,.6)}
+#menu .mmap small{position:absolute;z-index:1;left:13px;bottom:6px;font-size:12px;color:#dfe7ff}
+#menu .next,#menu .mbox{background:rgba(255,255,255,.95);border:3px solid #16205a;border-radius:16px;box-shadow:0 4px 0 #16205a;color:var(--ink)}
+#menu .mbox{background:#f1edff}
+#menu .card button{border:3px solid #16205a;border-radius:18px;color:#fff;text-shadow:0 2px 0 #16205a;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.2),0 5px 0 #16205a;transition:transform .08s}
+#menu .card button:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),0 1px 0 #16205a}
+#menu .card .next button.buy{font-size:15px;background:linear-gradient(#7ee35a,#36b52a)}
+#menu #bPlay{font-size:36px;padding:9px 0 10px;background:linear-gradient(#ffe866,#ffb300);color:#16205a;text-shadow:0 2px 0 #fff3b0;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:10px;line-height:1.05;animation:mPlay 1.4s ease-in-out infinite} /* v1.55 대표 「초록 날리기 별로」→ 후보 1 노랑 「출발!」 */
+#menu #bPlay img{height:44px;width:auto;rotate:-20deg;filter:drop-shadow(0 2px 0 #16205a)}
+#menu #bPlay span{display:flex;flex-direction:column;align-items:center}
+#menu #bPlay small{font-size:14px;text-shadow:none;color:#5a4300}
+@keyframes mPlay{0%,100%{scale:1}50%{scale:1.035}}
+#menu #bCont{background:linear-gradient(#ffe57a,#ffbf1f);color:#16205a;text-shadow:0 1px 0 #fff6c8;font-size:18px}
+#menu #bCont:disabled{background:#c3c8dc;color:#5a6080}
+#menu .mnav{display:flex;gap:8px}
+#menu .card .mnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px 9px;font-size:14px;line-height:1.15;word-break:keep-all;background:linear-gradient(#6cc6ff,#2f86e6);min-height:80px}
+#menu .mnav button::before{font-size:30px;line-height:1.1;text-shadow:0 2px 0 rgba(22,32,90,.45)}
+#menu #bHangar::before,#menu #bChar::before,#menu #bGuide::before{content:'';width:52px;height:40px;background:center/contain no-repeat;filter:drop-shadow(0 2px 0 rgba(22,32,90,.55))}
+#menu #bHangar::before{background-image:url(sprites/01.png);rotate:-18deg} /* v1.54 대표 「상점은 종이비행기 느낌 아이콘, 캐릭터는 우리 기본 캐릭터(아기 토리)」 */
+#menu #bChar::before{background-image:url(char/00_basic/tori_front.png);height:46px;margin-top:-6px}
+#menu #bGuide::before{background-image:url(art/pigeon.png);width:56px}
+#menu .card #bHangar{background:linear-gradient(#ffb36b,#f0731f)}#menu .card #bChar{background:linear-gradient(#c59bff,#8a52e6)}
+#menu .howd{background:rgba(14,22,70,.35);border-radius:14px;padding:6px 12px;font-size:14px}
+#menu .howd summary{font-family:var(--display);cursor:pointer;color:#fff}
+#menu .how{color:#eef2ff;margin-top:4px}#menu .how b{color:#ffd84a}
+#menu .hintc{color:#dbe4ff}
+@media (prefers-reduced-motion:reduce){#menu #bPlay{animation:none}}
+.sb .gsec h3{color:#16205a}.sb .grow{border-top-color:#cfd7ef}
+.grow.lk .gth{background:#cfd3e6}.grow.lk .gth>*{filter:brightness(0) opacity(.82)}.grow.lk b{color:#8a8f9c;letter-spacing:2px}
+/* v1.54 상점·설정·게임오버도 첫 메뉴와 같은 스쿼드 버스터즈 느낌(대표 「일단 보여줘봐」) */
+.sb{--nv:#16205a;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,transparent 0 50%) 0 0/44px 44px,linear-gradient(#4cb6ff,#2f6fe0 55%,#3b3fc4)}
+#over.sb{background:repeating-conic-gradient(rgba(255,255,255,.06) 0 25%,transparent 0 50%) 0 0/44px 44px,linear-gradient(rgba(76,182,255,.55),rgba(47,111,224,.78) 55%,rgba(59,63,196,.9))}
+.sb .card{border:3px solid var(--nv);border-radius:22px;box-shadow:0 7px 0 var(--nv),0 12px 24px rgba(10,16,60,.35);background:#f4f7ff}
+.sb .card h2{text-align:center;font-size:30px;color:#ffd84a;-webkit-text-stroke:1.6px var(--nv);paint-order:stroke fill;text-shadow:0 4px 0 var(--nv);letter-spacing:0}
+.sb .card .sub{text-align:center}
+.sb .card button{border:3px solid var(--nv);border-radius:16px;color:#fff;text-shadow:0 2px 0 var(--nv);background:linear-gradient(#7ee35a,#36b52a);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.2),0 5px 0 var(--nv);transition:transform .08s}
+.sb .card button:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),0 1px 0 var(--nv)}
+.sb .card button.ghost{background:linear-gradient(#ffffff,#d6e4fb);color:var(--nv);text-shadow:0 1px 0 #fff}
+.sb .card button.gold{background:linear-gradient(#ffe57a,#ffbf1f);color:var(--nv);text-shadow:0 1px 0 #fff6c8}
+.sb .card button.small{box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.14),0 3px 0 var(--nv)}
+.sb .card button:disabled{background:#c3c8dc;color:#5a6080;text-shadow:none}
+.sb .stat{border:3px solid var(--nv);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--nv);text-align:center}
+.sb .stat b{color:var(--nv)}
+.sb .next,.sb .mbox{border:3px solid var(--nv);border-radius:16px;box-shadow:0 4px 0 var(--nv)}
+/* 설정: 줄마다 둥근 칸 */
+#settings.sb .setrow{border:3px solid var(--nv);border-radius:16px;background:#fff;padding:6px 8px 6px 14px;box-shadow:0 3px 0 var(--nv);margin-bottom:2px}
+#settings.sb .setrow span{font-family:var(--display);font-size:17px;color:var(--nv)}
+#settings.sb .card .setrow button.small{width:136px;font-size:15px;background:linear-gradient(#6cc6ff,#2f86e6);color:#fff;text-shadow:0 2px 0 var(--nv)}
+/* 게임오버 */
+#over.sb #oTitle{font-size:44px;color:#ff8a5b;transform:rotate(-3deg)}
+#over.sb .newrec{text-align:center;color:#ffd84a;-webkit-text-stroke:1.2px var(--nv);paint-order:stroke fill;text-shadow:0 3px 0 var(--nv);font-size:26px}
+#over.sb #bAgain{font-size:28px}
+/* 상점: 남색 아케이드 판 그대로 두고 테두리·버튼만 통통하게 */
+#hangar.sb .card.arcade{background:#1d2a6e;border-color:#0d1440;box-shadow:0 7px 0 #0d1440,0 12px 24px rgba(10,16,60,.35)}
+#hangar.sb .card.arcade .shead{background:#1d2a6e}
+#hangar.sb .ac small .more,#hangar.sb .ac small .sk{color:#8fd8ff}
+#hangar.sb .ac{background:#2c3d96;border-color:#0d1440;border-radius:16px;box-shadow:0 4px 0 #0d1440}
+#hangar.sb .ac.sel{border-color:#ffd84a;box-shadow:0 0 0 3px #ffd84a,0 4px 0 #0d1440;background:#3a4fb5}
+#hangar.sb .card .ac button.acb{background:linear-gradient(#ffe57a,#ffbf1f);color:var(--nv);text-shadow:0 1px 0 #fff6c8;border-color:#0d1440}
+#hangar.sb .card .ac button.acb.ghost{background:linear-gradient(#7ee35a,#36b52a);color:#fff;text-shadow:0 2px 0 var(--nv)}
+#hangar.sb .card .ac button.acb:disabled{background:#4a5aa8;color:#d5dcff;text-shadow:none}
+#hangar.sb .card.arcade #bBack,#hangar.sb .card.arcade #bBackTop{background:linear-gradient(#ffffff,#d6e4fb);color:var(--nv);border-color:#0d1440}
 </style>
 
 <canvas id="c"></canvas><div id="wet"></div>
@@ -233,38 +318,41 @@ h2.sec{font-size:18px;margin:2px 0 0}
 <div id="skfx"></div><button id="boost" type="button" hidden>부스터</button><div id="dashInfo" hidden><button id="dashL" type="button" aria-label="왼쪽 대시">◀</button><span id="dashN">×1</span><button id="dashR" type="button" aria-label="오른쪽 대시">▶</button></div>
 
 <div class="screen" id="menu">
+  <!-- v1.54 대표 「설정·메뉴 UI 사진처럼」+「스쿼드 버스터즈 느낌을 살짝」: 위 자원 줄·맵 카드·큰 날리기·아래 아이콘 버튼 -->
+  <div class="mtop">
+    <div class="cap"><i class="tx">최고</i><b id="mBest">0m</b></div>
+    <div class="cap"><i>🪙</i><b id="mCoins">0</b></div>
+    <div class="cap"><i>★</i><b id="mStars">0</b></div>
+    <button id="bSet" class="gear" type="button" aria-label="설정">⚙</button>
+  </div>
   <div class="card">
-    <h1>종이 비행기</h1>
-    <p class="sub">바람을 타고 장애물을 피해, 멀리 날수록 새 동네가 열려요!</p>
-    <ul class="how">
-      <li>화면을 누른 채 끌어서 조종해요 <b id="mInvTxt">(위로 끌면 위로 · 손가락 방향 그대로)</b></li>
-      <li>비행기는 <b>천천히 내려가요</b>. 휘감기는 <b>바람</b>에 들어가면 다시 떠올라요</li>
-      <li>앞에서 나오는 <b>장애물을 피하세요</b>. 부딪히거나 땅에 닿으면 끝!</li>
-      <li>장애물을 <b>아슬아슬하게 스치면</b> 보너스 🪙</li>
-      <li>동전으로 <b>새 비행기</b>를 사요</li>
-    </ul>
-    <div class="row">
-      <div class="stat"><b id="mBest">0m</b><span>최고 기록</span></div>
-      <div class="stat"><b id="mStage">1</b><span>최고 스테이지</span></div>
-      <div class="stat"><b id="mCoins">0</b><span>동전</span></div>
-      <div class="stat"><b id="mStars">0</b><span>별 ★</span></div>
-    </div>
+    <h1 class="logo" aria-label="떴다떴다 종이비행기"><span>떴다떴다</span><img src="sprites/01.png" alt="">비행기</h1>
+    <div class="mmap"><img id="mMapImg" alt=""><em>STAGE <b id="mStage">1</b></em><strong id="mMapName">놀이터</strong><small>내 최고 스테이지</small></div>
     <div class="next" id="mShop"></div>
     <div class="mbox" id="mMis"></div>
-    <button id="bPlay" type="button">날리기 (STAGE 1)</button>
+    <button id="bPlay" type="button"><img src="sprites/01.png" alt=""><span>출발!<small>STAGE 1부터</small></span></button>
     <button id="bCont" class="gold" type="button" hidden></button>
     <!-- v0.48 시험용(출시 전 지우기): 대표님 "시험 버튼 넣어" — 새 맵 바로 날아 보기 -->
     
-    <div class="row"><button id="bHangar" class="ghost small" type="button">✈ 비행기 상점<span id="mCraft" hidden></span></button>
-      <button id="bChar" class="ghost small" type="button">캐릭터 · 꼬마 조종사</button></div>
-    <div class="row"><button id="bGuide" class="ghost small" type="button">📖 장애물 가이드</button></div>
-    <div class="row"><button id="bSet" class="ghost small" type="button">⚙ 설정</button></div>
+    <div class="mnav">
+      <button id="bHangar" class="ghost small" type="button">비행기 상점<span id="mCraft" hidden></span></button>
+      <button id="bChar" class="ghost small" type="button">캐릭터</button>
+      <button id="bGuide" class="ghost small" type="button">장애물 가이드</button>
+    </div>
+    <details class="howd"><summary>조종 방법 보기</summary>
+    <ul class="how">
+      <li>화면을 누른 채 끌어서 조종해요 <b id="mInvTxt">(위로 끌면 위로 · 손가락 방향 그대로)</b></li>
+      <li>비행기는 <b>천천히 내려가요</b>. 휘감기는 <b>바람</b>에 들어가면 슝~ 빨라지고 다시 오래 날 수 있어요</li>
+      <li>앞에서 나오는 <b>장애물을 피하세요</b>. 부딪히거나 땅에 닿으면 끝!</li>
+      <li>장애물을 <b>아슬아슬하게 스치면</b> 보너스 🪙</li>
+      <li>동전으로 <b>새 비행기</b>를 사요</li>
+    </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.53 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.55 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
-<div class="screen" id="hangar" hidden>
+<div class="screen sb" id="hangar" hidden>
   <div class="card arcade">
     <div class="shead"><h2>비행기 상점</h2><button id="bBackTop" class="ghost small" type="button">← 뒤로</button></div>
     <p class="sub">동전으로 새 비행기를 열어요 · 내 동전 <b id="gCoins">0</b> 🪙</p>
@@ -274,7 +362,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   <div id="acd" hidden></div>
 </div>
 
-<div class="screen" id="guide" hidden>
+<div class="screen sb" id="guide" hidden>
   <div class="card">
     <h2>장애물 가이드</h2>
     <p class="sub">맵마다 나오는 장애물과 피하는 법이에요. 움직이는 장애물은 방해하기 전에 몸짓으로 먼저 알려 줘요.</p>
@@ -283,7 +371,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   </div>
 </div>
 
-<div class="screen" id="settings" hidden>
+<div class="screen sb" id="settings" hidden>
   <div class="card">
     <h2>⚙ 설정</h2>
     <p class="sub">조종·소리·화면·기술 버튼 위치를 바꿔요</p>
@@ -323,7 +411,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   <div class="bpbar"><button id="bpReset" class="ghost small" type="button">처음 위치로</button><button id="bpSave" type="button">저장</button></div>
 </div>
 
-<div class="screen" id="over" hidden>
+<div class="screen sb" id="over" hidden>
   <div class="card">
     <p class="newrec" id="oRec" hidden>🎉 신기록!</p>
     <h2 id="oTitle">쾅!</h2>
@@ -2442,7 +2530,7 @@ function update(dt,ts){
   const kx=(kb.ArrowRight?1:0)-(kb.ArrowLeft?1:0),ky=(kb.ArrowUp?1:0)-(kb.ArrowDown?1:0);
   if(kx||ky){P.tx=clamp(P.tx-kx*7*dt,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+ky*5.5*dt,YL,YH);}
   const boostOn=P.boost==='on';
-  P.vz=Math.min(32,16+2.4*Math.min(s,6)+2*f)*(c.spd||1)*(P.z-runZ0<150?.85:1)+(boostOn?12:0);
+  P.vz=Math.min(32,16+2.4*Math.min(s,6)+2*f)*(c.spd||1)*(P.z-runZ0<150?.85:1)+(boostOn?12:0)+(P.gustT>0?9*Math.min(1,P.gustT/1.2):0); /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
   if(P.bubT>0){P.bubT-=dt;P.vz*=.6;P.inFog=true;}
   if(P.dizzy>0){P.dizzy-=dt;const w=Math.min(1,P.dizzy);P.tx=clamp(P.tx+Math.sin(ts*6.5)*8*dt*w,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+Math.cos(ts*4.7)*4.5*dt*w,YL,YH);} // v0.51 담배 연기 어지러움
   P.wet=P.inFog?Math.min(1,(P.wet||0)+dt*1.5):Math.max(0,(P.wet||0)-dt*.4);P.inFog=false; // v0.22 축축함: 수증기 안에서 차오르고 나오면 약 2.5초에 마름
@@ -2454,7 +2542,7 @@ function update(dt,ts){
   const z0=P.z;P.z+=P.vz*dt;
   // 고도: 가만두면 천천히 내려감, 바람 기둥 안에서는 다시 차오름
   const sink=(.32+.06*Math.min(s,6)+.08*f)*c.glide*(P.z-runZ0<150?.7:1)*(1+.35*P.wet)*(P.bubT>0?2.2:1);
-  if(P.inUp){P.alt=Math.min(YH,P.alt+6.5*c.up*dt);if(P.ty<P.alt)nudge(0,Math.min(P.alt-P.ty,3.2*dt));}
+  if(P.inUp){P.alt=Math.min(YH,P.alt+6.5*c.up*dt);if(P.ty<P.alt)nudge(0,Math.min(P.alt-P.ty,1.4*dt));} /* v1.55 위로 미는 힘 3.2→1.4 */
   else P.alt-=sink*dt;
   if(boostOn)P.alt=Math.min(YH,P.alt+1.5*dt);
   if(P.ty>P.alt)nudge(0,P.alt-P.ty);
@@ -2462,7 +2550,7 @@ function update(dt,ts){
   if(P.y<.5){crash(null,'땅에 내려앉았어요');return;}
   P.inUp=false;
   if(boostOn){P.bt-=dt;if(P.bt<=0){P.boost=P.fN>0?'ready':'used';$('skfx').className='';updSkillUI();}}
-  if(P.magT>0)P.magT-=dt;if(P.comboT>0){P.comboT-=dt;if(P.comboT<=0)comboEnd();}if(P.inv>0)P.inv-=dt;if(P.cheer>0)P.cheer-=dt;if(P.lookT>0)P.lookT-=dt;
+  if(P.gustT>0)P.gustT-=dt;if(P.magT>0)P.magT-=dt;if(P.comboT>0){P.comboT-=dt;if(P.comboT<=0)comboEnd();}if(P.inv>0)P.inv-=dt;if(P.cheer>0)P.cheer-=dt;if(P.lookT>0)P.lookT-=dt;
   tutorial(dt);
   // 스테이지 넘어감
   const ns=stageOf(P.z);if(ns>P.stage){P.stage=ns;const bonus=20*ns;P.coins+=bonus;const first=!save.stFirst.includes(ns+1)&&!P.stFirst.includes(ns+1);if(first){P.stFirst.push(ns+1);P.starsRun+=20;}stageBanner(ns,'클리어 보너스 +'+bonus+' 🪙'+(first?' · 첫 통과 ★20':''));SFX.stage();P.cheer=Math.max(P.cheer,1.6);
@@ -2478,7 +2566,7 @@ function update(dt,ts){
       if(dz<6&&dz>-1&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<mr)o.m.position.lerp(V.set(P.x,P.y,P.z),.35);
       if(Math.abs(o.m.position.z-P.z)<.9&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<.95){o.m.visible=false;P.coins+=comboAdd();SFX.coin();}
       continue;}
-    if(o.t==='up'){if(o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.x-o.x)<o.r+.55&&P.y<o.y+o.r+.55){P.inUp=true;if(!o.entered){o.entered=true;P.winds++;P.alt=Math.min(YH,P.alt+1.5);nudge(0,Math.max(0,Math.min(1.6,P.alt-P.ty)));P.shake=Math.max(P.shake,.12);if(Math.random()<.6)P.lookT=1.2;if(P.tut===1)showHint('좋아요! 바람을 타고 떠올라요 ↑');else popup('바람! ↑');SFX.up();}}continue;}
+    if(o.t==='up'){if(o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.x-o.x)<o.r+.55&&P.y<o.y+o.r+.55){P.inUp=true;if(!o.entered){o.entered=true;P.winds++;P.alt=Math.min(YH,P.alt+1.5);nudge(0,Math.max(0,Math.min(.5,P.alt-P.ty)));P.shake=Math.max(P.shake,.12);P.gustT=1.2;skFx('gust');if(Math.random()<.6)P.lookT=1.2;if(P.tut===1)showHint('좋아요! 바람을 타고 슝~ 날아가요');else popup('바람 타고 슝~!');SFX.up();}}continue;}
     if(o.t==='fog'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn('앞에 수증기!');}
       if(P.z>=o.zMin&&P.z<=o.zMax&&Math.hypot(P.x-o.x,P.y-o.y)<o.r+.4){P.inFog=true;if(P.fogAt<0)P.fogAt=P.z;if(!o.entered){o.entered=true;popOnce('축축해요! 조종이 둔해져요');}}continue;}
     if(o.t==='side'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn(o.dir>0?'← 옆바람!':'옆바람! →');}
@@ -2515,7 +2603,7 @@ function skillGuide(dt){if(!(P.skG>=0))return;P.skG+=dt;
   if(P.skG>=.8&&!P.skShown){P.skShown=1;showHint('<b>이 비행기의 기술</b><br>'+skDesc(save.sel));}
   if(P.skG>=6||P.skUsed&&P.skG>1.5){P.skG=-1;hideHint();save.skSeen=save.skSeen||{};save.skSeen[save.sel]=(save.skSeen[save.sel]||0)+1;store();}}
 function tutorial(dt){if(P.tut>=3){skillGuide(dt);return;}
-  if(P.tut===0){P.tutT-=dt;if(P.tutT<=0){P.tut=1;showHint('앞에 <b>휘감기는 바람</b>이 보여요<br>들어가면 높이 떠올라요! ↑');}}
+  if(P.tut===0){P.tutT-=dt;if(P.tutT<=0){P.tut=1;showHint('앞에 <b>휘감기는 바람</b>이 보여요<br>들어가면 슝~ 더 멀리 날아가요!');}}
   else if(P.tut===1){if(P.z>P.firstUpEnd){P.tut=2;P.tutT=3;showHint(save.invY?'왼쪽으로 끌면 왼쪽 ←<br>아래로 끌면 올라가요 ↑':'끄는 방향으로 날아요<br>위로 끌면 위로 ↑ · 왼쪽은 왼쪽 ←');}}
   else{P.tutT-=dt;if(P.tutT<=0){P.tut=3;hideHint();if(!save.tutDone){save.tutDone=1;store();}}}}
 function nudge(dx,dy){P.tx=clamp(P.tx+dx,-XW(P.z),XW(P.z));P.ty+=dy;if(drag){drag.tx+=dx;drag.ty+=dy;}}
@@ -2572,6 +2660,7 @@ function place(ts,dt){
   camera.position.lerp(V.set(P.x*.85,P.y+(PORT?2.4:1.5),P.z-back),.2);
   if(P.shake>0){camera.position.x+=rnd(-1,1)*P.shake*.5;camera.position.y+=rnd(-1,1)*P.shake*.5;P.shake=Math.max(0,P.shake-dt);}
   camera.lookAt(P.x*.9,P.y+(PORT?1.6:.3),P.z+14);
+  {const gf=(PORT?70:60)+(state==='play'&&P.gustT>0?7*Math.sin(Math.min(1,P.gustT/1.2)*Math.PI):0);if(Math.abs(camera.fov-gf)>.01){camera.fov=gf;camera.updateProjectionMatrix();}}
   {const tg=state==='play'&&save.tilt!==false?-clamp(P.bank,-.3,.3)/.3*.087:0;CAMROLL+=(tg-CAMROLL)*Math.min(1,dt*5);if(Math.abs(CAMROLL)>.0005)camera.rotateZ(CAMROLL);} /* v1.53 대표 「좌우 움직일 때 화면이 전체적으로 기우는 건」: 비행기 따라 화면 최대 5도 기울기, 부드럽게 돌아옴(설정에서 끔) */
   {const w=state==='play'&&P.dizzy>0?Math.min(1,P.dizzy):0;if(w)camera.rotateZ(Math.sin(ts*2.6)*.22*w);const fl=w?'blur('+(1.6*w).toFixed(2)+'px) hue-rotate('+Math.round(Math.sin(ts*3)*50*w)+'deg)':'';if(cv.style.filter!==fl)cv.style.filter=fl;}
   const S=STG(stageOf(P.z));tmpC.setHex(S.sky);skyNow.lerp(tmpC,Math.min(1,dt*1.5));scene.fog.color.copy(skyNow);
@@ -2603,7 +2692,7 @@ function setTxt(){$('bInv').textContent=save.invY?'↕ 반대':'↕ 그대로';$
   $('mInvTxt').textContent=save.invY?'(위아래 반대 · 조종간처럼)':'(위로 끌면 위로 · 손가락 방향 그대로)';$('bChar').textContent='캐릭터 · '+CHARS[save.ch].name.split(' ').pop();}
 /* v1.14 첫 화면 기록 칸 숫자 잘림: 1만 넘으면 3.6만처럼 */
 const fmtN=n=>n>=10000?(Math.floor(n/1000)/10)+'만':String(n);
-function menu(){state='menu';reset(0,false);{const a=attendance();if(a)setTimeout(()=>popup('출석 '+a.day+'일째 ★'+a.rw+'!'),300);}$('mStars').textContent=save.stars;missionsFill();$('mAvg').textContent=runAvg();$('mBest').textContent=fmtN(save.best)+'m';$('mCoins').textContent=fmtN(save.coins);$('mStage').textContent=save.maxSt;['mBest','mCoins','mStars','mStage'].forEach(k=>{const e=$(k);if(e){const n=e.textContent.length;e.style.fontSize=n>=5?'16px':n>=4?'19px':'';}}); /* v1.25 폰에서 4~5자리(3725m) 잘림 → 글자 줄임 */
+function menu(){state='menu';reset(0,false);{const a=attendance();if(a)setTimeout(()=>popup('출석 '+a.day+'일째 ★'+a.rw+'!'),300);}$('mStars').textContent=save.stars;missionsFill();$('mAvg').textContent=runAvg();$('mBest').textContent=fmtN(save.best)+'m';$('mCoins').textContent=fmtN(save.coins);$('mStage').textContent=save.maxSt;{const st=STAGES[Math.max(1,Math.min(STAGES.length,save.maxSt))-1];$('mMapImg').src=st.card;$('mMapName').textContent=st.name;}['mBest','mCoins','mStars','mStage'].forEach(k=>{const e=$(k);if(e){const n=e.textContent.length;e.style.fontSize=n>=5?'16px':n>=4?'19px':'';}}); /* v1.25 폰에서 4~5자리(3725m) 잘림 → 글자 줄임 */
   $('mCraft').textContent=CRAFTS[save.sel].name;fillShop('mShop');contBtn($('bCont'));setTxt();show('menu');}
 // 다음 비행기: 동전 진행 막대 + 모이면 바로 사기
 function nextCraft(){const i=CRAFTS.findIndex((c,k)=>c.ready&&!save.owned.includes(k));return i<0?null:i;}
@@ -2694,9 +2783,10 @@ const GUIDE=[
 function guideOpen(){state='guide';const L=$('gList');L.innerHTML='';const top=Math.max(1,save.maxSt||1);
   STAGES.forEach((st,i)=>{const sec=document.createElement('div');sec.className='gsec';const h=document.createElement('h3');
     const open=i<top;h.textContent=(i+1)+'. '+(open?st.name:'아직 못 가 본 동네');sec.append(h);
-    if(open)(GUIDE[i]||[]).forEach(([a,n,t])=>{const r=document.createElement('div');r.className='grow';const th=document.createElement('div');th.className='gth';th.append(thumb(a,44));
-      const tx=document.createElement('div');tx.innerHTML='<b></b><span></span>';tx.querySelector('b').textContent=n;tx.querySelector('span').textContent=t;r.append(th,tx);sec.append(r);});
-    else{const p=document.createElement('p');p.className='glock';p.textContent='🔒 여기까지 날아가면 열려요';sec.append(p);}
+    /* v1.54 대표 「못 가 본 동네도 아예 안 보이는 것보다 시커먼 실루엣으로 잠가서 보여줘」 */
+    if(!open){const p=document.createElement('p');p.className='glock';p.textContent='🔒 여기까지 날아가면 열려요';sec.append(p);}
+    (GUIDE[i]||[]).forEach(([a,n,t])=>{const r=document.createElement('div');r.className='grow'+(open?'':' lk');const th=document.createElement('div');th.className='gth';th.append(thumb(a,44));
+      const tx=document.createElement('div');tx.innerHTML='<b></b><span></span>';tx.querySelector('b').textContent=open?n:'???';tx.querySelector('span').textContent=open?t:'아직 몰라요';r.append(th,tx);sec.append(r);});
     L.append(sec);});
   show('guide');}
 
