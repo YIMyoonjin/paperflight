@@ -301,6 +301,27 @@ h2.sec{font-size:18px;margin:2px 0 0}
 #hangar.sb .card .ac button.acb.ghost{background:linear-gradient(#7ee35a,#36b52a);color:#fff;text-shadow:0 2px 0 var(--nv)}
 #hangar.sb .card .ac button.acb:disabled{background:#4a5aa8;color:#d5dcff;text-shadow:none}
 #hangar.sb .card.arcade #bBack,#hangar.sb .card.arcade #bBackTop{background:linear-gradient(#ffffff,#d6e4fb);color:var(--nv);border-color:#0d1440}
+/* v1.56 캐릭터 화면도 같은 스타일(대표 「캐릭터 화면도 같은 스타일로 시안」) */
+#chars.sb .card{max-width:420px}
+#chars.sb .shead{background:#f4f7ff}
+#chars.sb .shead h2{text-align:left}
+#chars.sb .card .shead button.small{background:linear-gradient(#ffffff,#d6e4fb);color:var(--nv)}
+#chars.sb #cview{background:linear-gradient(#bfe6ff,#8fcaf5);border:3px solid var(--nv);border-radius:18px;box-shadow:0 4px 0 var(--nv),0 6px 0 #f4f7ff}
+#chars.sb .cvinfo b{font-size:21px;color:var(--nv)}
+#chars.sb .cvinfo span{color:#2b4a7a}
+#chars.sb .card .cvinfo button.ghost{background:linear-gradient(#ffffff,#d6e4fb);color:var(--nv)}
+#chars.sb .card #cvUse{background:linear-gradient(#ffe866,#ffb300);color:var(--nv);text-shadow:0 2px 0 #fff3b0}
+#chars.sb .card #cvUse:disabled{background:#c3c8dc;color:#5a6080;text-shadow:none}
+#chars.sb h2.sec{text-align:left;font-size:20px;color:#fff;-webkit-text-stroke:1.2px var(--nv);text-shadow:0 3px 0 var(--nv);background:linear-gradient(#6cc6ff,#2f86e6);border:3px solid var(--nv);border-radius:12px;padding:2px 12px;align-self:flex-start;box-shadow:0 3px 0 var(--nv);margin-top:6px}
+#chars.sb .chr,#chars.sb .card button.ofit{border:3px solid var(--nv);border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--nv)}
+#chars.sb .chr.sel,#chars.sb .card button.ofit.sel{background:#fff4c2;border-color:#e0a000;box-shadow:0 0 0 3px #ffd84a,0 3px 0 var(--nv)}
+#chars.sb .chr.view,#chars.sb .card button.ofit.view{outline:3px solid #2f86e6;outline-offset:1px}
+#chars.sb .card button.ofit{color:var(--nv);text-shadow:none}
+#chars.sb .card button.ofit.lock{background:#e4e7f2;color:#5a6080}
+#chars.sb .chr b{color:var(--nv)}
+#chars.sb .card .chr button{background:linear-gradient(#7ee35a,#36b52a);font-size:14px}
+#chars.sb .card .chr button.ghost{background:linear-gradient(#ffffff,#d6e4fb)}
+#chars.sb .card .chr button:disabled{background:#c3c8dc;color:#5a6080}
 </style>
 
 <canvas id="c"></canvas><div id="wet"></div>
@@ -342,13 +363,13 @@ h2.sec{font-size:18px;margin:2px 0 0}
     <details class="howd"><summary>조종 방법 보기</summary>
     <ul class="how">
       <li>화면을 누른 채 끌어서 조종해요 <b id="mInvTxt">(위로 끌면 위로 · 손가락 방향 그대로)</b></li>
-      <li>비행기는 <b>천천히 내려가요</b>. 휘감기는 <b>바람</b>에 들어가면 슝~ 빨라지고 다시 오래 날 수 있어요</li>
+      <li>비행기는 <b>천천히 내려가요</b>. 휘감기는 <b>바람</b>에 들어가면 둥실~ 다시 오래 날 수 있어요</li>
       <li>앞에서 나오는 <b>장애물을 피하세요</b>. 부딪히거나 땅에 닿으면 끝!</li>
       <li>장애물을 <b>아슬아슬하게 스치면</b> 보너스 🪙</li>
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.55 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.56 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -385,7 +406,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   </div>
 </div>
 
-<div class="screen" id="chars" hidden>
+<div class="screen sb" id="chars" hidden>
   <div class="card">
     <div class="shead"><h2>캐릭터 · 의상</h2><button id="cBackTop" class="ghost small" type="button">← 뒤로</button></div>
     <p class="sub">눌러서 입혀 볼 수 있어요. 잠금을 풀어야 입고 날아요. <b id="cCoins">0</b> 🪙</p>
@@ -445,6 +466,15 @@ let save={best:0,coins:0,owned:[0],sel:0,invY:false,snd:true,maxSt:1,sens:1,ch:0
 let isNew=true;try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){save=Object.assign(save,s);isNew=false;}}catch(e){}
 /* v1.27 출시 1단계: 비행기는 번호 대신 바뀌지 않는 이름표(id)로도 저장 → 나중에 순서를 바꿔도 옮김 코드 필요 없음 */
 let CAMROLL=0;
+const floatK=()=>P.gustT>0?Math.sin(Math.min(1,1-P.gustT/GUST)*Math.PI):0; /* 둥실: 부드럽게 올라갔다 내려오는 곡선 */
+const GUST=1.8,gustK=()=>P.gustT>0?Math.min(1,(GUST-P.gustT)/.12)*Math.min(1,P.gustT/1.0):0; /* 바람에 밀림: 0.12초에 확 밀리고 1초에 걸쳐 원래대로 */
+const WSTK=[];let WTEX=null;
+/* v1.56 바람 줄기: 바람 타면 비행기 양옆으로 흰 바람 줄기가 뒤로 휙 스쳐 지나감 */
+function windStreaks(){if(!WTEX){const c=document.createElement('canvas');c.width=16;c.height=128;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.35,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(5,0,6,128);WTEX=new THREE.CanvasTexture(c);}
+  for(let i=0;i<20;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.12,rnd(2.2,3.6)),new THREE.MeshBasicMaterial({map:WTEX,transparent:true,depthWrite:false,opacity:0,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;
+    const sd=Math.random()<.5?-1:1,ox=sd*rnd(.7,2.6),oy=rnd(-.7,1.5);m.userData={ox,oy,rz:rnd(4,10),t:-i*.035,life:rnd(.45,.7)};m.position.set(P.x+ox,P.y+oy,P.z+m.userData.rz);scene.add(m);WSTK.push(m);}}
+function windStreakUpd(dt){for(let i=WSTK.length-1;i>=0;i--){const m=WSTK[i],u=m.userData;u.t+=dt;m.position.x=P.x+u.ox;m.position.y=P.y+u.oy;if(u.t<0){m.position.z=P.z+u.rz;continue;}u.rz-=30*dt;m.position.z=P.z+u.rz;m.material.opacity=Math.sin(Math.min(1,u.t/u.life)*Math.PI)*.9;
+  if(u.t>=u.life){scene.remove(m);m.geometry.dispose();m.material.dispose();WSTK.splice(i,1);}}}
 function store(){try{save.ownedId=save.owned.map(i=>CRAFTS[i]&&CRAFTS[i].id).filter(Boolean);save.selId=CRAFTS[save.sel]&&CRAFTS[save.sel].id;}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 // v0.44: 대표님 "별 아이콘 그림도 게임에 넣어" → 화면 글자 속 ★를 별 동전 그림(ui/star_orange.png, 챗GPT)으로 자동 바꿈. 파랑·빨강은 나중에 이벤트 별용
 const STAR_IMG='ui/star_orange.png';
@@ -2530,7 +2560,7 @@ function update(dt,ts){
   const kx=(kb.ArrowRight?1:0)-(kb.ArrowLeft?1:0),ky=(kb.ArrowUp?1:0)-(kb.ArrowDown?1:0);
   if(kx||ky){P.tx=clamp(P.tx-kx*7*dt,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+ky*5.5*dt,YL,YH);}
   const boostOn=P.boost==='on';
-  P.vz=Math.min(32,16+2.4*Math.min(s,6)+2*f)*(c.spd||1)*(P.z-runZ0<150?.85:1)+(boostOn?12:0)+(P.gustT>0?9*Math.min(1,P.gustT/1.2):0); /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
+  P.vz=Math.min(32,16+2.4*Math.min(s,6)+2*f)*(c.spd||1)*(P.z-runZ0<150?.85:1)+(boostOn?12:0); if(P.gustT>0&&!boostOn)P.vz*=1-.2*floatK(); /* v1.56 대표 「빨리 쭉 나가는 느낌 아니라고, 둥실거리는 느낌」→ 바람 타면 잠깐 살짝 느려지며(최대 0.8배) 둥실 뜬 느낌 */ /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
   if(P.bubT>0){P.bubT-=dt;P.vz*=.6;P.inFog=true;}
   if(P.dizzy>0){P.dizzy-=dt;const w=Math.min(1,P.dizzy);P.tx=clamp(P.tx+Math.sin(ts*6.5)*8*dt*w,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+Math.cos(ts*4.7)*4.5*dt*w,YL,YH);} // v0.51 담배 연기 어지러움
   P.wet=P.inFog?Math.min(1,(P.wet||0)+dt*1.5):Math.max(0,(P.wet||0)-dt*.4);P.inFog=false; // v0.22 축축함: 수증기 안에서 차오르고 나오면 약 2.5초에 마름
@@ -2542,7 +2572,7 @@ function update(dt,ts){
   const z0=P.z;P.z+=P.vz*dt;
   // 고도: 가만두면 천천히 내려감, 바람 기둥 안에서는 다시 차오름
   const sink=(.32+.06*Math.min(s,6)+.08*f)*c.glide*(P.z-runZ0<150?.7:1)*(1+.35*P.wet)*(P.bubT>0?2.2:1);
-  if(P.inUp){P.alt=Math.min(YH,P.alt+6.5*c.up*dt);if(P.ty<P.alt)nudge(0,Math.min(P.alt-P.ty,1.4*dt));} /* v1.55 위로 미는 힘 3.2→1.4 */
+  if(P.inUp){P.alt=Math.min(YH,P.alt+6.5*c.up*dt);} /* v1.56 위로 미는 힘 없앰: 고도 게이지만 채워서 내가 조종한 높이 그대로 */
   else P.alt-=sink*dt;
   if(boostOn)P.alt=Math.min(YH,P.alt+1.5*dt);
   if(P.ty>P.alt)nudge(0,P.alt-P.ty);
@@ -2566,7 +2596,7 @@ function update(dt,ts){
       if(dz<6&&dz>-1&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<mr)o.m.position.lerp(V.set(P.x,P.y,P.z),.35);
       if(Math.abs(o.m.position.z-P.z)<.9&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<.95){o.m.visible=false;P.coins+=comboAdd();SFX.coin();}
       continue;}
-    if(o.t==='up'){if(o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.x-o.x)<o.r+.55&&P.y<o.y+o.r+.55){P.inUp=true;if(!o.entered){o.entered=true;P.winds++;P.alt=Math.min(YH,P.alt+1.5);nudge(0,Math.max(0,Math.min(.5,P.alt-P.ty)));P.shake=Math.max(P.shake,.12);P.gustT=1.2;skFx('gust');if(Math.random()<.6)P.lookT=1.2;if(P.tut===1)showHint('좋아요! 바람을 타고 슝~ 날아가요');else popup('바람 타고 슝~!');SFX.up();}}continue;}
+    if(o.t==='up'){if(o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.x-o.x)<o.r+.55&&P.y<o.y+o.r+.55){P.inUp=true;if(!o.entered){o.entered=true;P.winds++;P.alt=Math.min(YH,P.alt+1.5);P.shake=Math.max(P.shake,.08);P.gustT=GUST; /* 바람 줄기(뒤로 휙)는 빠른 느낌이라 뺌 */ /* v1.56 대표 「바람 탈 때 갑자기 위로 향하면 조종에 방해」→ 위로 미는 힘 없앰(고도 게이지만 채움) */if(Math.random()<.6)P.lookT=1.2;if(P.tut===1)showHint('좋아요! 바람을 타고 둥실~ 떠 있어요');else popup('바람 타고 둥실~');SFX.up();}}continue;}
     if(o.t==='fog'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn('앞에 수증기!');}
       if(P.z>=o.zMin&&P.z<=o.zMax&&Math.hypot(P.x-o.x,P.y-o.y)<o.r+.4){P.inFog=true;if(P.fogAt<0)P.fogAt=P.z;if(!o.entered){o.entered=true;popOnce('축축해요! 조종이 둔해져요');}}continue;}
     if(o.t==='side'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn(o.dir>0?'← 옆바람!':'옆바람! →');}
@@ -2603,7 +2633,7 @@ function skillGuide(dt){if(!(P.skG>=0))return;P.skG+=dt;
   if(P.skG>=.8&&!P.skShown){P.skShown=1;showHint('<b>이 비행기의 기술</b><br>'+skDesc(save.sel));}
   if(P.skG>=6||P.skUsed&&P.skG>1.5){P.skG=-1;hideHint();save.skSeen=save.skSeen||{};save.skSeen[save.sel]=(save.skSeen[save.sel]||0)+1;store();}}
 function tutorial(dt){if(P.tut>=3){skillGuide(dt);return;}
-  if(P.tut===0){P.tutT-=dt;if(P.tutT<=0){P.tut=1;showHint('앞에 <b>휘감기는 바람</b>이 보여요<br>들어가면 슝~ 더 멀리 날아가요!');}}
+  if(P.tut===0){P.tutT-=dt;if(P.tutT<=0){P.tut=1;showHint('앞에 <b>휘감기는 바람</b>이 보여요<br>들어가면 둥실~ 더 오래 날 수 있어요!');}}
   else if(P.tut===1){if(P.z>P.firstUpEnd){P.tut=2;P.tutT=3;showHint(save.invY?'왼쪽으로 끌면 왼쪽 ←<br>아래로 끌면 올라가요 ↑':'끄는 방향으로 날아요<br>위로 끌면 위로 ↑ · 왼쪽은 왼쪽 ←');}}
   else{P.tutT-=dt;if(P.tutT<=0){P.tut=3;hideHint();if(!save.tutDone){save.tutDone=1;store();}}}}
 function nudge(dx,dy){P.tx=clamp(P.tx+dx,-XW(P.z),XW(P.z));P.ty+=dy;if(drag){drag.tx+=dx;drag.ty+=dy;}}
@@ -2650,17 +2680,17 @@ function stageBanner(s,sub){$('bnSt').textContent='STAGE '+(s+1);$('bnName').tex
 // ---------- 카메라 ----------
 const tmpC=new THREE.Color();
 function place(ts,dt){
-  model.position.set(P.x,P.y,P.z);
+  model.position.set(P.x,P.y+(state==='play'?.6*floatK()+Math.sin(ts*5)*.08*floatK():0),P.z); /* v1.56 둥실: 그림만 살짝 떠오름(부딪힘 판정·조종 높이는 그대로) */
   const wb=(P.c&&P.c.wob)||0;model.rotation.set(-P.pitch+P.spin*.3+Math.sin(ts*2.3)*.04*wb,P.spin*.5,clamp(P.bank,-.3,.3)+P.spin+Math.sin(ts*3.1)*.09*wb);
   model.visible=!(P.inv>0&&Math.floor(ts*12)%2===0);
   if(model.userData.prop)model.userData.prop.rotation.z=ts*60;
   if(model.userData.tail)model.userData.tail.rotation.y=Math.sin(ts*8)*.4;
   updPilot(ts,dt);
   const back=(CRAFTS[save.sel].kind==='para'?6.5:3.6)+(PORT?1.4:0); // v0.10: 비행기가 크게 보이게 가까이
-  camera.position.lerp(V.set(P.x*.85,P.y+(PORT?2.4:1.5),P.z-back),.2);
+  camera.position.lerp(V.set(P.x*.85,P.y+(PORT?2.4:1.5),P.z-back),.2);windStreakUpd(dt); /* v1.56 바람 슝: 비행기가 앞으로 튀어 나가 보이게 카메라가 살짝 뒤처짐 */
   if(P.shake>0){camera.position.x+=rnd(-1,1)*P.shake*.5;camera.position.y+=rnd(-1,1)*P.shake*.5;P.shake=Math.max(0,P.shake-dt);}
   camera.lookAt(P.x*.9,P.y+(PORT?1.6:.3),P.z+14);
-  {const gf=(PORT?70:60)+(state==='play'&&P.gustT>0?7*Math.sin(Math.min(1,P.gustT/1.2)*Math.PI):0);if(Math.abs(camera.fov-gf)>.01){camera.fov=gf;camera.updateProjectionMatrix();}}
+  {const gf=(PORT?70:60)+(state==='play'&&P.gustT>0?0:0);if(Math.abs(camera.fov-gf)>.01){camera.fov+=(gf-camera.fov)*Math.min(1,dt*7);camera.updateProjectionMatrix();}}
   {const tg=state==='play'&&save.tilt!==false?-clamp(P.bank,-.3,.3)/.3*.087:0;CAMROLL+=(tg-CAMROLL)*Math.min(1,dt*5);if(Math.abs(CAMROLL)>.0005)camera.rotateZ(CAMROLL);} /* v1.53 대표 「좌우 움직일 때 화면이 전체적으로 기우는 건」: 비행기 따라 화면 최대 5도 기울기, 부드럽게 돌아옴(설정에서 끔) */
   {const w=state==='play'&&P.dizzy>0?Math.min(1,P.dizzy):0;if(w)camera.rotateZ(Math.sin(ts*2.6)*.22*w);const fl=w?'blur('+(1.6*w).toFixed(2)+'px) hue-rotate('+Math.round(Math.sin(ts*3)*50*w)+'deg)':'';if(cv.style.filter!==fl)cv.style.filter=fl;}
   const S=STG(stageOf(P.z));tmpC.setHex(S.sky);skyNow.lerp(tmpC,Math.min(1,dt*1.5));scene.fog.color.copy(skyNow);
