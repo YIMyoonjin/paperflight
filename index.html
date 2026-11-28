@@ -167,7 +167,7 @@ button:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
 #cvAcc{position:absolute;display:none;pointer-events:none;max-width:none}
 img.sti{height:1.15em;width:auto;vertical-align:-.22em;margin:0 .08em;display:inline-block}
 #cvImg{display:block;width:auto}
-#cvImg.shadow,.ofit img.shadow{filter:brightness(0) opacity(.75)}
+#cvImg.shadow,.ofit img.shadow,.chr img.shadow{filter:brightness(0) opacity(.75)}
 .cvinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .cvinfo b{font-family:var(--display);font-weight:400;font-size:19px}
 .cvinfo span{font-size:13px;color:var(--mute)}
@@ -369,7 +369,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.56 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.58 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -505,7 +505,8 @@ const yesterday=()=>{const d=new Date(Date.now()-864e5);return d.getFullYear()+'
 function attendance(){const t=today();if(save.att.last===t)return null;save.att.streak=save.att.last===yesterday()?save.att.streak+1:1;save.att.last=t;
   const day=(save.att.streak-1)%7+1,rw=day===7?50:10;save.stars+=rw;store();return {day,rw};}
 
-if(!Array.isArray(save.chOwned))save.chOwned=isNew?[1]:[0];if(isNew)save.ch=1;if(!(save.ch>=0&&save.ch<9))save.ch=1; // v0.7: 캐릭터 9종
+if(!Array.isArray(save.chOwned))save.chOwned=isNew?[9]:[0];if(isNew)save.ch=9;if(!(save.ch>=0&&save.ch<14))save.ch=9; // v0.7: 캐릭터 9종 → v1.58 14종, 새로 시작하면 병아리(대표 「병아리를 기본 캐릭터로」)
+if(!save.chOwned.includes(9))save.chOwned.push(9);
 if(!save.chOwned.includes(1))save.chOwned.push(1); // v0.31: 대표님 "기본 캐릭터는 남자애로" → 토리 무료. 예전에 펭귄 쓰던 사람은 펭귄 그대로 보유
 
 // ---------- 기체 (손맛 숫자) ----------
@@ -1533,7 +1534,7 @@ function bBridge(z){const o=obs('출렁다리'),y=Math.random()<.4?rnd(7,7.6):rn
   const g=paper(o.m,'art/bridge',3.2,0,y-1.2,z,{L:4,th:.8,shadow:false});g.userData.pv.scale.x=18.8/g.userData.w;
   const b=hb(o,0,y,z,9.3,.2,.7,'출렁다리'),r=hb(o,0,y+1.4,z,9.3,.08,.7,'다리 밧줄');
   o.upd=t=>{const sw=Math.sin(t*1.4+ph)*.35;g.position.y=y-1.2+sw;b.y=y+sw;r.y=y+1.4+sw;};o.upd(0);}
-const RINGG=new THREE.RingGeometry(.82,1,32);
+const RINGG=new THREE.RingGeometry(.82,1,32),FSHG=(()=>{const g=new THREE.CircleGeometry(1,24);g.scale(1,.42,1);return g;})();
 /* v1.08 대표 「빨리 뛰는 물고기도 있고, 가는 길을 방해하는 물고기도」: 통통 물고기 — 물길 한 줄을 따라 비행기 쪽으로 통통 튀며 다가옴(높이 약 2.8, 1.1초마다).
    튀기 전 다음에 떨어질 자리에 물결 고리가 먼저 생김 → 그 줄을 피하거나, 튀어 내려간 틈에 위로 넘어감 */
 function bFishSkip(z){const o=obs('통통 물고기'),n=1+(Math.random()<.5?1:0),F=[];let warned=false;
@@ -1550,10 +1551,12 @@ function bFish(z){const o=obs('물고기'),n=2+(Math.random()<.5?1:0),F=[];
   for(let i=0;i<n;i++){const fl=Math.random()<.5,g=paper(o.m,ASZ['art/cr_fish_l']?(fl?'art/cr_fish_r':'art/cr_fish_l'):'art/fish',1.5,0,0,z+i*3,{L:3,th:.15,shadow:false});F.push({g,s:hs(o,0,-5,z+i*3,.6,'물고기'),x:rnd(-6,6),sp:rnd(1.3,1.9),ph:rnd(0,6),hgt:rnd(4,7),fl,own:!!ASZ['art/cr_fish_l']});} /* v1.06 포스터 물고기, 왼쪽·오른쪽 그림 따로 */
   /* v1.07 대표 「물고기 뛰기 전에 물고기 오르는 곳만 물 표면에 패턴」: 뛰기 0.9초쯤 전부터 그 자리에 동그란 물결 고리 2개+보글보글 거품이 커지며 신호 */
   for(const f of F){f.rings=[0,1].map(()=>{const m=new THREE.Mesh(RINGG,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;o.m.add(m);return m;});
-    if(ASZ['art/cr_bubble']){f.bub=paper(o.m,'art/cr_bubble',.9,f.x,0,f.s.z,{L:1,th:.05,shadow:false});f.bub.visible=false;}}
-  o.upd=t=>{for(const f of F){const a=(t*f.sp+f.ph)%(Math.PI*1.6),u=Math.min(1,a/Math.PI);const pre=a>Math.PI*1.15?(a-Math.PI*1.15)/(Math.PI*.45):0,y=a<Math.PI?Math.sin(a)*f.hgt:(pre>0?-1.15+pre*.75+Math.abs(Math.sin(t*16))*.12*pre:-3); /* v1.16 대표 「물고기 튀어오를 것 같은 모션이 잘 보이게」: 뛰기 전 물 위로 머리를 내밀고 파닥파닥 */
+    if(ASZ['art/cr_bubble']){f.bub=paper(o.m,'art/cr_bubble',.9,f.x,0,f.s.z,{L:1,th:.05,shadow:false});f.bub.visible=false;}
+    f.shd=new THREE.Mesh(FSHG,new THREE.MeshBasicMaterial({color:0x163a55,transparent:true,opacity:0,depthWrite:false}));f.shd.rotation.x=-Math.PI/2;o.m.add(f.shd);} /* v1.57 대표 「물고기 나오기 전에 물에서 잔상이 일어나고 뜨고」: 물속 물고기 그림자가 먼저 비침 */
+  o.upd=t=>{for(const f of F){const a=(t*f.sp+f.ph)%(Math.PI*2),u=Math.min(1,a/Math.PI);const pre=a>Math.PI*1.2?(a-Math.PI*1.2)/(Math.PI*.8):0,hp=pre>.6?(pre-.6)/.4:0,y=a<Math.PI?Math.sin(a)*f.hgt:(hp>0?-1.15+hp*.75+Math.abs(Math.sin(t*16))*.12*hp:-3); /* v1.16 대표 「물고기 튀어오를 것 같은 모션이 잘 보이게」: 뛰기 전 물 위로 머리를 내밀고 파닥파닥 */
     f.s.x=f.x;f.s.y=a<Math.PI?y+.6:-5;f.g.position.set(f.x,y,f.s.z);f.g.userData.pv.rotation.z=a<Math.PI?(u-.5)*(f.fl?-2:2):(f.fl?-1:1)*(-.9+Math.sin(t*28)*.25*pre);f.g.userData.pv.scale.x=f.own?1:(f.fl?-1:1);
-    const w=a>Math.PI*1.15?(a-Math.PI*1.15)/(Math.PI*.45):(a<.35?1-a/.35:0); // 뛰기 전 점점 커지고, 막 뛰어오를 때 사라짐
+    const w=a>Math.PI*1.2?Math.min(1,(a-Math.PI*1.2)/(Math.PI*.5)):(a<.35?1-a/.35:0);
+    {const sw=pre>0?Math.min(1,pre*2.2):0;f.shd.visible=sw>.01;f.shd.position.set(f.x+Math.sin(t*3+f.ph)*.35*(1-hp),.045,f.s.z);f.shd.rotation.z=(f.fl?1:-1)*.3+Math.sin(t*5)*.25;f.shd.material.opacity=sw*.55*(1-hp*.6);} // 뛰기 전 점점 커지고, 막 뛰어오를 때 사라짐
     f.rings.forEach((m,k)=>{const r=.5+w*1.1+k*.45+Math.sin(t*9+k)*.06;m.position.set(f.x,.05,f.s.z);m.scale.set(r,r,1);m.material.opacity=w*(k?.45:.8);m.visible=w>.01;});
     if(f.bub){f.bub.visible=w>.15;f.bub.position.set(f.x,0,f.s.z);f.bub.userData.pv.scale.setScalar(.6+w*.6+Math.abs(Math.sin(t*14))*.12);}}};o.upd(0);}
 function decoCreek(g,z0,mid){mesh(BOX,0x5fb3d9,0,.01,mid,11,.02,CH,g);
@@ -1702,9 +1705,9 @@ function bFrogs(z){const o=obs('개구리'),n=2+(Math.random()<.5?1:0),F=[];
   for(let i=0;i<n;i++){const zz=z+i*4,dir=i%2?1:-1,x0=dir*-4.2;paper(o.m,'art/cr_lily',.9,x0,-.05,zz,{L:1,th:.05,shadow:false});paper(o.m,'art/cr_lily',.9,-x0,-.05,zz,{L:1,th:.05,shadow:false});
     const sit=paper(o.m,'art/cr_frog',1.2,x0,.05,zz,{L:1,th:.1,shadow:false}),jp=paper(o.m,'art/cr_frog_jump',1.3,x0,0,zz,{L:2,th:.12,shadow:false});jp.visible=false;
     F.push({sit,jp,zz,x0,ph:rnd(0,2),s:hs(o,x0,.5,zz,.55,'개구리')});}
-  o.upd=t=>{for(const f of F){const T=2.6,k=((t+f.ph)%T)/T,side=Math.floor((t+f.ph)/T)%2?-1:1,a=f.x0*side;
-    if(k<.55){f.sit.visible=true;f.jp.visible=false;const c=k>.2?(k-.2)/.35:0,pv=f.sit.userData.pv;pv.scale.set(1+c*.4,1-c*.5,1);pv.rotation.z=c?Math.sin(t*40)*.16*c:0;f.sit.position.set(a,.05+(c>.6?Math.abs(Math.sin(t*22))*.12:0),f.zz);f.s.x=a;f.s.y=.5;} /* v1.16 대표 「점프할 때 튀어오를 것 같은 모션이 잘 보이게」: 0.9초 전부터 납작 웅크리고 크게 부르르, 직전엔 들썩들썩 */ /* v1.08 점프 0.65초 전부터 웅크리고 부르르 = 곧 뜀 */
-    else{const u=(k-.55)/.45,x=a+(-2*a)*u,y=Math.sin(u*Math.PI)*3.5,st=u<.25?1+(.25-u)*1.6:1;f.sit.visible=false;f.jp.visible=true;f.jp.position.set(x,y,f.zz);f.jp.userData.pv.scale.set(a>0?-1/st:1/st,st,1);f.s.x=x;f.s.y=y+.5;}}};o.upd(0);}
+  o.upd=t=>{for(const f of F){const T=3.3,J=.64,k=((t+f.ph)%T)/T,side=Math.floor((t+f.ph)/T)%2?-1:1,a=f.x0*side;
+    if(k<J){f.sit.visible=true;f.jp.visible=false;const q=k/J,hop=(q>.18&&q<.36)?Math.sin((q-.18)/.18*Math.PI):(q>.42&&q<.6)?Math.sin((q-.42)/.18*Math.PI):0,c=q>.66?(q-.66)/.34:0,pv=f.sit.userData.pv;pv.scale.set(1+c*.4-hop*.1,1-c*.5+hop*.15,1);pv.rotation.z=c?Math.sin(t*40)*.16*c:0;f.sit.position.set(a,.05+hop*.45+(c>.6?Math.abs(Math.sin(t*22))*.12:0),f.zz);f.s.x=a;f.s.y=.5+hop*.45;} /* v1.57 대표 「개구리도 한두 번 뛰려는 자세」: 제자리에서 작게 두 번 폴짝 → 웅크리고 부르르 → 크게 뜀 */ /* v1.16 대표 「점프할 때 튀어오를 것 같은 모션이 잘 보이게」: 0.9초 전부터 납작 웅크리고 크게 부르르, 직전엔 들썩들썩 */ /* v1.08 점프 0.65초 전부터 웅크리고 부르르 = 곧 뜀 */
+    else{const u=(k-J)/(1-J),x=a+(-2*a)*u,y=Math.sin(u*Math.PI)*3.5,st=u<.25?1+(.25-u)*1.6:1;f.sit.visible=false;f.jp.visible=true;f.jp.position.set(x,y,f.zz);f.jp.userData.pv.scale.set(a>0?-1/st:1/st,st,1);f.s.x=x;f.s.y=y+.5;}}};o.upd(0);}
 // --- 8 경성: 가운데 두 줄(전찻길) 위로 전차가 다님 ---
 function bTram(z){const o=obs('전차'),H=4.6;let zz=z+26,lead=false;
   const sp=gsStand(o.m,'v_tram',H,0,0,zz);const b=hb(o,0,H/2,zz,1.45,H/2,2,'전차');
@@ -2167,10 +2170,16 @@ const CHARS=[
   face(h){TP(T_SPH,0xfff6ea,[0,-.08,.12],[.22,.15,.18],h,{ol:false});tEyes(h,{ey:-.01});tNose(h,-.07);tSmile(h,-.12,.28);
     for(const s of[-1,1]){const e=new THREE.Group();e.position.set(s*.19,.29,-.02);e.rotation.z=-s*.3;h.add(e);TP(T_CONE,0xd0652f,[0,.09,0],[.09,.18,.06],e);TP(T_CONE,0x3a2a2a,[0,.165,0],[.04,.05,.03],e,{ol:false});}},
   tail(b){const t=new THREE.Group();t.position.set(0,.12,-.19);t.rotation.x=-.7;b.body.add(t);TP(T_SPH,0xd0652f,[0,.14,0],[.1,.18,.1],t);TP(T_SPH,0xfff6ea,[0,.3,0],[.065,.07,.065],t);return t;}},
+ /* v1.58 대표 「병아리를 기본 캐릭터로」·「아기 구미호(히든)·백구·햄스터·호랑이」: 그림은 char/00_basic(코덱스), 아직 기본 비행모자만 */
+ {name:'아기 병아리 삐약',body:0xf7dc6f,belly:0xfff3c4,feet:0xff9a3c,face(h){tEyes(h,{ey:-.01});tBeak(h,0xff9a3c);}},
+ {name:'아기 강아지 백구',body:0xf6f4ef,belly:0xffffff,ears:1,face(h){tEyes(h);tNose(h,-.07);tSmile(h,-.12,.28);}},
+ {name:'아기 햄스터 콩이',body:0xf0b45a,belly:0xfff6ea,ears:1,face(h){tEyes(h);tNose(h,-.07);tSmile(h,-.12,.28);}},
+ {name:'아기 호랑이 범이',body:0xf39a2e,belly:0xfff6ea,ears:1,face(h){tEyes(h);tNose(h,-.07);tSmile(h,-.12,.28);}},
+ {name:'아기 구미호',body:0xfbf3ea,belly:0xffffff,ears:1,face(h){tEyes(h);tNose(h,-.07);tSmile(h,-.12,.28);}},
 ];
 // v0.31: 확정 가격. 여울은 별 30개 또는 한 판 3,000m (별은 ②단계에서 추가)
 // v0.46: 대표님 "캐릭터 값도 다른 게임 참고해서" → 지하철 서퍼처럼 단계마다 약 3배(한 판 77개 기준 20판·60판·150판·400판). 여울은 목표 달성으로만(알토·크로시 비밀 캐릭터 방식)
-[1500,0,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000}; // v0.35: 별 10배
+[1500,0,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0;CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
 const RIG=[ // v0.8: 종이 비행기는 앞쪽(기수)에 앉아 두 손으로 앞을 잡음 → 그 부분 종이가 꾸깃
  {seat:[0,.02,.62],hand:[.13,.08,.62],s:.5},{seat:[0,.02,.64],hand:[.13,.08,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},
  {seat:[0,-1.5,-.12],hand:[.26,.72,.06],s:.5},{seat:[0,.02,.4],hand:[.14,.08,.6],s:.5},{seat:[0,.1,.42],hand:[.16,.04,.5],s:.5},{seat:[0,-.42,0],hand:[.34,.75,0],s:.65}];
@@ -2178,9 +2187,11 @@ const PTOR=new THREE.TorusGeometry(1,.3,10,24),OLM=new THREE.MeshBasicMaterial({
 const ARM2=new THREE.CylinderGeometry(.066,.058,1,12);ARM2.rotateX(Math.PI/2);ARM2.translate(0,0,.5);
 const DOWN=new THREE.Vector3(0,-1,0);
 // v0.33: 대표님 "GPT 그림이랑 화풍이 너무 달라" → A안 시험: 날아가는 캐릭터도 GPT 그림(평소 뒷모습, 뒤돌아볼 때 앞모습). false로 바꾸면 공 모양 3D로 돌아감
-const ART_PILOT=true,ART_FILE=['penguin','tori','sora','seal','duck','panda','otter','owl','fox'];
-const ART_SZ={penguin:[183,266,182,252],tori:[197,272,190,258],sora:[194,271,191,257],seal:[175,266,176,252],duck:[174,266,172,253],panda:[179,266,179,252],otter:[173,267,175,252],owl:[172,272,167,262],fox:[182,284,199,273]}; // 뒤 w,h · 앞 w,h(px)
-function artPilot(P0,ci,outfit){const n=ART_FILE[ci]||'tori',sz=ART_SZ[n],H=outfit==='wingsuit'?1.02*1.45:1.02, /* v0.87 대표 윙슈트는 지금 캐릭터의 120% */dir='char/'+(outfit||'00_basic')+'/';P0.artH=H;
+const ART_PILOT=true,ART_FILE=['penguin','tori','sora','seal','duck','panda','otter','owl','fox','chick','dog','hamster','tiger','gumiho'];
+const BASIC_ONLY=ci=>false,NO_ACC=ci=>ci>=9; /* v1.58 새 캐릭터도 의상 12벌·윙슈트 그림 받음(11/28). 등 소품만 아직 없음 */ /* v1.58 새 캐릭터는 아직 기본 비행모자(서 있는 그림)만 있음 → 의상·소품·앉은 그림 대신 기본 그림 */
+const CORDER=[9,1,2,0,3,4,5,6,7,8,10,11,12,13]; /* 캐릭터 화면 순서: 기본 병아리 맨 앞, 구미호 맨 끝 */
+const ART_SZ={penguin:[183,266,182,252],tori:[197,272,190,258],sora:[194,271,191,257],seal:[175,266,176,252],duck:[174,266,172,253],panda:[179,266,179,252],otter:[173,267,175,252],owl:[183,257,183,257],fox:[182,284,199,273],chick:[191,257,191,257],dog:[172,257,172,257],hamster:[173,257,173,257],tiger:[189,257,189,257],gumiho:[201,257,201,257]}; // 뒤 w,h · 앞 w,h(px)
+function artPilot(P0,ci,outfit){if(BASIC_ONLY(ci))outfit='seat_00_basic'; /* v1.58 대표 「다 앉아있어야 된다니까」: 새 캐릭터도 앉은 그림 */const n=ART_FILE[ci]||'tori',sz=ART_SZ[n],H=outfit==='wingsuit'?1.02*1.45:1.02, /* v0.87 대표 윙슈트는 지금 캐릭터의 120% */dir='char/'+(outfit||'00_basic')+'/';P0.artH=H;
   P0.body.traverse(o=>{if(o.isMesh)o.visible=false;}); // 공 모양 몸은 숨김(팔 계산은 그대로 돌아가도 안 보임)
   // v0.38: 앉은 그림(seat_)은 한 장에 [뒷모습|앞모습]이 붙어 있음(파일 수 절반) → 텍스처의 왼쪽/오른쪽 반만 씀
   const atlas=/\/seat_/.test(dir);
@@ -2427,6 +2438,8 @@ function makeModel(i){const g=new THREE.Group();const m=c=>new THREE.MeshStandar
     g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x5a5060})));
     const seat=new THREE.Mesh(BOX,m(0x3a7bd5));seat.scale.set(.32,.08,.3);seat.position.set(0,-.48,0);g.add(seat);
   }
+  /* v1.57 대표 「부딪히지도 않았는데 쾅 되지는 않는지」: 그림(기체)이 판정 위치보다 약 0.8 위에 그려지고 있었음 → 기체 그림 가운데 높이를 재서 그만큼 내려 그림(판정·조종은 그대로) */
+  {g.updateMatrixWorld(true);const bb=new THREE.Box3();g.children.forEach(ch=>bb.expandByObject(ch));g.userData.ply=bb.isEmpty()?0:(bb.min.y+bb.max.y)/2;}
   const pl=makePilot(save.ch,K==='wing'?{wing:1}:null),r=rigOf(i);pl.g.position.set(r.seat[0],r.seat[1],r.seat[2]);pl.g.scale.setScalar(r.s*1.5);g.add(pl.g); // v0.23f: 대표님 "조종사 1.5배" (충돌 판정은 기체 기준이라 영향 없음)
  g.userData.pilot=pl;
   return g;}
@@ -2589,6 +2602,8 @@ function update(dt,ts){
   for(const o of items)if(o.upd&&o.zMin-60<P.z)o.upd(ts,dt);
   // 충돌·아슬아슬·동전
   const safe=P.inv>0||boostOn; /* v1.19 대표 「무적모드는 없음」: 시험용 무적(?god) 삭제 */
+  /* v1.56 대표 「안 부딪혔는데 쾅 되지 않는지」: 둥실로 비행기 그림이 뜬 만큼 판정 높이도 같이 올림(그림과 판정이 어긋나지 않게) */
+  const FO=.6*floatK()+Math.sin(performance.now()/200)*.08*floatK();P.y+=FO;
   for(const o of items){
     if(o.t==='gift'){if(o.done)continue;const tt=performance.now()/300,sw=Math.sin(tt*o.spd/3.3+o.ph);o.x=o.x0+sw*o.amp;o.m.position.x=o.x;o.m.position.y=o.y+Math.sin(tt)*.18;o.pp.userData.pv.scale.setScalar(1+Math.sin(tt*1.6)*.06);o.pp.userData.pv.rotation.z=-Math.cos(tt*o.spd/3.3+o.ph)*.22;if(o.z<P.z-1){o.m.visible=false;o.done=true;continue;}
       if(Math.abs(o.z-P.z)<1.2&&Math.hypot(P.x-o.x,P.y-o.m.position.y)<1.5)giftOpen(o);continue;}
@@ -2617,6 +2632,7 @@ function update(dt,ts){
       crash(msg||o.name);return;}
     if(r===1)o.nearF=true;
   }
+  P.y-=FO;
   for(const o of items)if(o.t==='coin')o.m.rotation.y+=dt*4;
   updateChunks(P.z);genAhead(P.z);cleanBehind(P.z);
 }
@@ -2652,7 +2668,7 @@ function popup(s){const el=$('pop');el.textContent=s;el.style.opacity=1;el.style
   setTimeout(()=>el.style.transform='translateX(-50%) scale(1)',90);}
 // v0.65 새 맵 오픈 포스터 + 축하 폭죽. 처음으로 새 맵에 들어갈 때 게임을 잠깐 멈추고 보여 줌
 // v0.66 대표님 "포스터엔 빈 비행기만, 그 위에 내가 고른 캐릭터를 올려" → 지금 캐릭터·옷의 뒷모습 그림을 포스터 비행기 위에 얹음
-function posterPilot(){const el=$('pPilot'),a=$('pAcc');a.hidden=true;try{const n=ART_FILE[save.ch]||'tori',dir='char/'+pilotDir()+'/',atlas=/seat_/.test(dir),url=atlas?dir+n+'.png':dir+n+'_back.png';
+function posterPilot(){const el=$('pPilot'),a=$('pAcc');a.hidden=true;try{const n=ART_FILE[save.ch]||'tori',dir='char/'+(BASIC_ONLY(save.ch)?'seat_00_basic':pilotDir())+'/',atlas=/seat_/.test(dir),url=atlas?dir+n+'.png':dir+n+'_back.png';
   el.style.backgroundImage='url('+url+')';el.style.backgroundSize=atlas?'200% 100%':'100% 100%';el.style.backgroundPosition='0 0';
   const sz=ART_SZ[n]||[190,260];el.style.aspectRatio=sz[0]+'/'+sz[1];
   // v0.67 대표님 "등 소품도 착장 그대로" → 게임과 같은 위치·크기(ACC_POS, 그림 높이 기준 비율)로 등 소품을 얹음
@@ -2680,16 +2696,16 @@ function stageBanner(s,sub){$('bnSt').textContent='STAGE '+(s+1);$('bnName').tex
 // ---------- 카메라 ----------
 const tmpC=new THREE.Color();
 function place(ts,dt){
-  model.position.set(P.x,P.y+(state==='play'?.6*floatK()+Math.sin(ts*5)*.08*floatK():0),P.z); /* v1.56 둥실: 그림만 살짝 떠오름(부딪힘 판정·조종 높이는 그대로) */
+  model.position.set(P.x,P.y-(model.userData.ply||0)+(state==='play'?.6*floatK()+Math.sin(performance.now()/200)*.08*floatK():0),P.z); /* v1.56 둥실: 그림만 살짝 떠오름(부딪힘 판정·조종 높이는 그대로) */
   const wb=(P.c&&P.c.wob)||0;model.rotation.set(-P.pitch+P.spin*.3+Math.sin(ts*2.3)*.04*wb,P.spin*.5,clamp(P.bank,-.3,.3)+P.spin+Math.sin(ts*3.1)*.09*wb);
   model.visible=!(P.inv>0&&Math.floor(ts*12)%2===0);
   if(model.userData.prop)model.userData.prop.rotation.z=ts*60;
   if(model.userData.tail)model.userData.tail.rotation.y=Math.sin(ts*8)*.4;
   updPilot(ts,dt);
   const back=(CRAFTS[save.sel].kind==='para'?6.5:3.6)+(PORT?1.4:0); // v0.10: 비행기가 크게 보이게 가까이
-  camera.position.lerp(V.set(P.x*.85,P.y+(PORT?2.4:1.5),P.z-back),.2);windStreakUpd(dt); /* v1.56 바람 슝: 비행기가 앞으로 튀어 나가 보이게 카메라가 살짝 뒤처짐 */
+  camera.position.lerp(V.set(P.x*.85,P.y-(model.userData.ply||0)+(PORT?2.4:1.5),P.z-back),.2);windStreakUpd(dt); /* v1.56 바람 슝: 비행기가 앞으로 튀어 나가 보이게 카메라가 살짝 뒤처짐 */
   if(P.shake>0){camera.position.x+=rnd(-1,1)*P.shake*.5;camera.position.y+=rnd(-1,1)*P.shake*.5;P.shake=Math.max(0,P.shake-dt);}
-  camera.lookAt(P.x*.9,P.y+(PORT?1.6:.3),P.z+14);
+  camera.lookAt(P.x*.9,P.y-(model.userData.ply||0)+(PORT?1.6:.3),P.z+14);
   {const gf=(PORT?70:60)+(state==='play'&&P.gustT>0?0:0);if(Math.abs(camera.fov-gf)>.01){camera.fov+=(gf-camera.fov)*Math.min(1,dt*7);camera.updateProjectionMatrix();}}
   {const tg=state==='play'&&save.tilt!==false?-clamp(P.bank,-.3,.3)/.3*.087:0;CAMROLL+=(tg-CAMROLL)*Math.min(1,dt*5);if(Math.abs(CAMROLL)>.0005)camera.rotateZ(CAMROLL);} /* v1.53 대표 「좌우 움직일 때 화면이 전체적으로 기우는 건」: 비행기 따라 화면 최대 5도 기울기, 부드럽게 돌아옴(설정에서 끔) */
   {const w=state==='play'&&P.dizzy>0?Math.min(1,P.dizzy):0;if(w)camera.rotateZ(Math.sin(ts*2.6)*.22*w);const fl=w?'blur('+(1.6*w).toFixed(2)+'px) hue-rotate('+Math.round(Math.sin(ts*3)*50*w)+'deg)':'';if(cv.style.filter!==fl)cv.style.filter=fl;}
@@ -2876,9 +2892,9 @@ const ACC_STAR=50;const ACC_NAME=['물고기','큐피드 활','천사 날개','�
 if(!Array.isArray(save.outOwned))save.outOwned=[];if(!Array.isArray(save.accOwned))save.accOwned=[];
 const outOwned=i=>!!(OUTFITS[i]&&(OUTFITS[i].open||save.outOwned.includes(i)));
 const accOwned=ci=>save.accOwned.includes(ci);
-if(!(save.outfit>=0&&outOwned(save.outfit)))save.outfit=0;if(save.acc&&!accOwned(save.ch))save.acc=0;
+if(!(save.outfit>=0&&outOwned(save.outfit)))save.outfit=0;if(save.acc&&!accOwned(save.ch)&&!BASIC_ONLY(save.ch))save.acc=0;
 // v0.43: 대표님 "큐피트 활은 왜 가죽 항공 점퍼가 같이 돼?" → 등 소품은 그림을 통째로 바꾸지 않고, 지금 입은 의상 위에 소품 그림(char/acc_only, 챗GPT)만 겹침
-const artSrc=(ci,o,acc,back)=>'char/'+OUTFITS[o].dir+'/'+ART_FILE[ci]+'_'+(back?'back':'front')+'.png';
+const artSrc=(ci,o,acc,back)=>'char/'+(BASIC_ONLY(ci)?'00_basic':OUTFITS[o].dir)+'/'+ART_FILE[ci]+'_'+(back?'back':'front')+'.png';
 const accSrc=ci=>'char/acc_only/'+ART_FILE[ci]+'.png';
 // 소품 자리(서 있는 그림 270px 기준 px): [소품 높이, 서 있을 때 발끝에서 소품 가운데까지, 좌우, 앉았을 때 바닥에서 소품 가운데까지] — 대표님 확인(11/24): 어깨 아래 등 가운데, 앉아도 엉덩이에 안 닿게, 너무 작지 않게
 const ACC_POS={tori:[120,112,8,102],sora:[100,115,0,102],penguin:[110,110,0,100],seal:[120,108,0,98],duck:[115,108,0,98],panda:[125,110,0,100],otter:[115,108,0,98],owl:[110,106,0,96],fox:[145,110,0,100]};
@@ -2899,7 +2915,7 @@ function viewUpd(){const v=VIEW,c=CHARS[v.ch],o=OUTFITS[v.out],sec=o.secret&&!ou
   $('cvName').textContent=c.name;$('cvOut').textContent=(sec?'??? (비밀 의상)':o.name)+(v.acc?' + '+ACC_NAME[v.ch]:'');
   $('cvTurn').textContent=v.back?'↻ 앞으로 돌려 보기':'↻ 뒤로 돌려 보기';
   const b=$('cvUse'),chOk=save.chOwned.includes(v.ch),okO=outOwned(v.out),okA=!v.acc||accOwned(v.ch);
-  const same=v.ch===save.ch&&v.out===save.outfit&&(!!v.acc)===!!(save.acc&&accOwned(save.ch));
+  const same=v.ch===save.ch&&(BASIC_ONLY(v.ch)||v.out===save.outfit&&(!!v.acc)===!!(save.acc&&accOwned(save.ch)));
   b.className='';b.disabled=true;
   if(!chOk)b.textContent='🔒 캐릭터를 먼저 열어요';
   else if(!okO){if(o.star){b.textContent='★'+o.star+'으로 사기 (내 별 '+save.stars+')';b.disabled=save.stars<o.star;b.className='gold';}
@@ -2907,16 +2923,17 @@ function viewUpd(){const v=VIEW,c=CHARS[v.ch],o=OUTFITS[v.out],sec=o.secret&&!ou
   else if(v.acc&&!okA){b.textContent='소품 ★'+ACC_STAR+'으로 사기 (내 별 '+save.stars+')';b.disabled=save.stars<ACC_STAR;b.className='gold';}
   else if(same)b.textContent='입고 있어요 ✓';
   else{b.textContent='이걸로 입기';b.disabled=false;}
-  document.querySelectorAll('#clist .chr').forEach((e,i)=>e.classList.toggle('view',i===v.ch));
+  document.querySelectorAll('#clist .chr').forEach(e=>e.classList.toggle('view',+e.dataset.i===v.ch));
   document.querySelectorAll('#olist .ofit').forEach((e,i)=>e.classList.toggle('view',i===v.out));
   document.querySelectorAll('#alist .ofit').forEach((e,i)=>e.classList.toggle('view',i===(v.acc?1:0)));}
-function charsOpen(keep){state='chars';$('cCoins').textContent=save.coins+' · ★ '+save.stars;if(!keep)VIEW={ch:save.ch,out:save.outfit,acc:save.acc&&accOwned(save.ch)?1:0,back:false};
+function charsOpen(keep){state='chars';$('cCoins').textContent=save.coins+' · ★ '+save.stars;if(!keep)VIEW={ch:save.ch,out:BASIC_ONLY(save.ch)?0:save.outfit,acc:save.acc&&accOwned(save.ch)?1:0,back:false};
   const L=$('clist');L.innerHTML='';
-  CHARS.forEach((c,i)=>{const own=save.chOwned.includes(i);const box=document.createElement('div');box.className='chr'+(i===save.ch?' sel':'');
-    const im=pic(artSrc(i,0,0,false),'',92);im.onclick=()=>{SFX.ui();VIEW.ch=i;VIEW.back=false;outfitsFill();viewUpd();};
-    const nm=document.createElement('b');nm.textContent=c.name;const b=document.createElement('button');b.type='button';
+  CORDER.forEach(i=>{const c=CHARS[i],own=save.chOwned.includes(i),hid=c.hidden&&!own;const box=document.createElement('div');box.className='chr'+(i===save.ch?' sel':'');box.dataset.i=i;
+    const im=pic(artSrc(i,0,0,false),hid?'shadow':'',92);im.onclick=()=>{if(hid){SFX.ui();return;}SFX.ui();VIEW.ch=i;VIEW.back=false;if(BASIC_ONLY(i)){VIEW.out=0;VIEW.acc=0;}outfitsFill();viewUpd();};
+    const nm=document.createElement('b');nm.textContent=hid?'???':c.name;const b=document.createElement('button');b.type='button';
     if(i===save.ch){b.textContent='타는 중';b.disabled=true;}
     else if(own){b.textContent='고르기';b.className='ghost';b.onclick=()=>pickChar(i);}
+    else if(c.hidden){b.textContent='🔒 비밀 캐릭터';b.disabled=true;b.style.fontSize='12px';}
     else if(c.req){const ok=save.best>=c.req.dist,okS=save.stars>=c.req.star;b.textContent=ok?'받기 (3,000m 달성!)':okS?'★'+c.req.star+'으로 사기':'★'+c.req.star+' 또는 '+c.req.dist.toLocaleString()+'m';b.disabled=!ok&&!okS;b.style.fontSize='12px';
       b.onclick=()=>{if(save.best>=c.req.dist){}else if(save.stars>=c.req.star)save.stars-=c.req.star;else return;save.chOwned.push(i);SFX.stage();pickChar(i);};}
     else{b.textContent=c.cost+' 🪙';b.disabled=save.coins<c.cost;b.onclick=()=>{if(save.coins<c.cost)return;save.coins-=c.cost;save.chOwned.push(i);SFX.stage();pickChar(i);};}
@@ -2928,10 +2945,10 @@ function tile(src,name,lock,shadow,eq,onclick){const d=document.createElement('b
   if(eq){const e=document.createElement('span');e.className='eq';e.textContent='입는 중';d.append(e);}
   d.setAttribute('aria-label',name+(lock?' (잠김)':''));d.onclick=onclick;return d;}
 function outfitsFill(){const v=VIEW,L=$('olist');L.innerHTML='';
-  OUTFITS.forEach((o,i)=>{const lock=!outOwned(i),sec=o.secret&&lock;
+  OUTFITS.forEach((o,i)=>{if(BASIC_ONLY(v.ch)&&i)return;const lock=!outOwned(i),sec=o.secret&&lock;
     L.append(tile(artSrc(v.ch,i,0,false),sec?'???':o.name+(lock?(o.star?' ★'+o.star:' · '+o.ev):''),lock,sec,v.ch===save.ch&&i===save.outfit,()=>{SFX.ui();VIEW.out=i;viewUpd();
       $('oMsg').textContent=lock?(sec?'비밀 의상이에요. 특별한 목표를 이루면 열려요 🔒':o.ev?'「'+o.name+'」 입혀 보는 중 · '+o.ev+' 이벤트 기간에만 얻을 수 있어요':'「'+o.name+'」 입혀 보는 중 · 별 ★'+o.star+'로 살 수 있어요'):'';}));});
-  const A=$('alist');A.innerHTML='';
+  const A=$('alist');A.innerHTML='';if(NO_ACC(v.ch)){$('oMsg').textContent='';return;}
   A.append(tile(artSrc(v.ch,0,0,true),'없음',false,false,false,()=>{SFX.ui();VIEW.acc=0;VIEW.back=false;viewUpd();$('oMsg').textContent='';}));
   A.append(tile(accSrc(v.ch),ACC_NAME[v.ch]+(accOwned(v.ch)?'':' ★'+ACC_STAR),!accOwned(v.ch),false,!!(v.ch===save.ch&&save.acc&&accOwned(save.ch)),()=>{SFX.ui();VIEW.acc=1;VIEW.back=true;viewUpd();
     $('oMsg').textContent=accOwned(v.ch)?'':'「'+ACC_NAME[v.ch]+'」 등 소품을 입혀 보는 중이에요. 잠금을 풀면 쓸 수 있어요 🔒';}));}
@@ -2941,9 +2958,9 @@ $('cvUse').onclick=()=>{const v=VIEW;if($('cvUse').disabled)return;
     if(!outOwned(v.out)){const o=OUTFITS[v.out];if(!o.star||save.stars<o.star)return;save.stars-=o.star;save.outOwned.push(v.out);}
     else if(v.acc&&!accOwned(v.ch)){if(save.stars<ACC_STAR)return;save.stars-=ACC_STAR;save.accOwned.push(v.ch);}
     if(v.acc&&!accOwned(v.ch)){store();SFX.stage();charsOpen(true);$('oMsg').textContent='의상을 샀어요! 소품도 사면 함께 입을 수 있어요';return;}}
-  save.ch=v.ch;save.outfit=v.out;save.acc=v.acc?1:0;store();SFX.stage();
+  save.ch=v.ch;if(!BASIC_ONLY(v.ch)){save.outfit=v.out;save.acc=v.acc?1:0;}store();SFX.stage();
   if(model)scene.remove(model);model=makeModel(save.sel);scene.add(model);setTxt();charsOpen(true);$('oMsg').textContent='입었어요! 이 모습으로 날아요 ✈';};
-function pickChar(i){save.ch=i;if(save.acc&&!accOwned(i))save.acc=0;store();SFX.ui();if(model)scene.remove(model);model=makeModel(save.sel);scene.add(model);P.cheer=1.4;setTxt();VIEW.ch=i;charsOpen(true);}
+function pickChar(i){save.ch=i;if(save.acc&&!accOwned(i)&&!BASIC_ONLY(i))save.acc=0;store();SFX.ui();if(model)scene.remove(model);model=makeModel(save.sel);scene.add(model);P.cheer=1.4;setTxt();VIEW.ch=i;charsOpen(true);}
 $('bChar').onclick=()=>{audioInit();SFX.ui();charsOpen();};
 $('cBack').onclick=menu;
 $('bSnd').onclick=()=>{save.snd=!save.snd;store();audioInit();SFX.ui();setTxt();};
