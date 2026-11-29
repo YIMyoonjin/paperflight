@@ -36,7 +36,7 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 #altLbl{font-family:var(--display);font-size:13px;margin:3px -10px 0;color:var(--ink);text-shadow:0 1px 0 #fff,0 0 4px #fff}
 #pop{position:fixed;left:50%;top:30%;transform:translateX(-50%);font-family:var(--display);color:var(--paper);font-size:30px;
   text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
-#wet{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(ellipse at center,rgba(235,242,248,.15) 30%,rgba(200,215,228,.75) 100%)}
+#wet{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(ellipse at center,rgba(247,250,253,.91) 0%,rgba(242,246,250,.96) 50%,rgba(234,240,246,1) 100%);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)} /* v1.60 대표 「보이긴 해야 돼, 앞이」: 장애물은 흐릿한 덩어리로만 */ /* v1.60 대표 「구름 들어가면 시야가 흐려지던가」→「조금 더 뿌옇게 잘 안 보이게」 */
 #warn{position:fixed;left:50%;top:24%;transform:translateX(-50%);font-family:var(--display);font-size:24px;color:#fff;
   text-shadow:2px 2px 0 var(--accent),-1px -1px 0 var(--ink);pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
 #banner{position:fixed;left:0;right:0;top:22%;text-align:center;pointer-events:none;opacity:0;transform:scale(.6);
@@ -369,7 +369,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.59 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.60 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -770,7 +770,7 @@ function updateChunks(z){const k0=Math.floor(z/CH)-1,k1=Math.floor((z+180)/CH);
 
 // ---------- 장애물 ----------
 // 각 장애물: 부딪힘 상자(hb)·공(hs)·직접 판정(custom). 상자는 중심 + 반 크기(월드 좌표).
-let items=[],genZ=0,runZ0=0,windZ=0,pinchNext=0,jackZ=-1,giftZ=-1;
+let items=[],genZ=0,runZ0=0,windZ=0,fogLastZ=0,pinchNext=0,jackZ=-1,giftZ=-1;
 // v0.91 대표 「대박 구간은 놀이터만이 아니라 가끔, 아주 가끔」: 맵마다 25% 확률로 한 번, 그 맵 600m~끝 400m 전 사이 아무 곳
 /* v1.11 대표 「보물 상자 너무 자주 나와」→ 맵당 0~1개: 반반 확률, 나오면 맵 안 아무 곳 한 번 */
 function giftRoll(s,from){if(Math.random()>=.5)return -1;const a=stStart(s)+(s===0?350:400),b=stStart(s)+stLen(s)-250;return b>a?Math.max(from+200,rnd(a,b)):-1;}
@@ -2062,7 +2062,7 @@ function genWind(pz){
     windSpot(windZ,first?0:rnd(-5,5)*XW(windZ)/XL,first?5:rnd(2.6,5.6),r,L);if(first&&P)P.firstUpEnd=windZ+L;
     const gap=WY?rnd(60,85):Math.min(210,105+30*d+rnd(-10,20));
     if(windZ-runZ0>350&&d>.4&&Math.random()<Math.min(.5,.2+.1*s))sideWind(windZ+gap*.45,Math.random()<.5?1:-1,26,(1.4+.7*Math.min(s,4))*(XW(windZ)<6?.4:1)); // v0.62 대표님 "골목에서 옆바람 불면 통과가 안 돼?" → 좁은 골목에선 옆바람 40%로
-    else if(windZ-runZ0>300&&Math.random()<Math.min(.45,.25+.05*s))fogZone(windZ+gap*.4,Math.min(30,18+3*s)); // v0.22 수증기
+    else if(windZ-runZ0>300&&(Math.random()<Math.min(.45,.25+.05*s)||windZ-fogLastZ>420)){fogZone(windZ+gap*.4,Math.min(30,18+3*s));fogLastZ=windZ;} // v0.22 수증기 · v1.60 대표 「구름을 전체 맵에」: 420m 넘게 구름이 없으면 꼭 하나
     windZ+=gap;}
   fixWinds();
 }
@@ -2189,7 +2189,7 @@ const DOWN=new THREE.Vector3(0,-1,0);
 // v0.33: 대표님 "GPT 그림이랑 화풍이 너무 달라" → A안 시험: 날아가는 캐릭터도 GPT 그림(평소 뒷모습, 뒤돌아볼 때 앞모습). false로 바꾸면 공 모양 3D로 돌아감
 const ART_PILOT=true,ART_FILE=['penguin','tori','sora','seal','duck','panda','otter','owl','fox','chick','dog','hamster','tiger','gumiho'];
 /* v1.59 대표 「토리 엄마가 날려준다매 그 모션은 왜 없어?」→ 캐릭터 능력 4개(토리·펭귄·판다·여우) */
-const ABIL={1:'엄마가 출발할 때 힘껏 날려 줘요 (2초 부스터)',0:'땅에 닿아도 한 판에 한 번 통통 튀어 올라요',5:'통통한 몸으로 한 번 막아 줘요 (방패 1개)',8:'복슬 꼬리로 두 번 막아 줘요 (방패 2개)'};
+const ABIL={7:'밤눈: 구름 속에서도 앞이 잘 보이고 조종이 그대로예요',1:'엄마가 출발할 때 힘껏 날려 줘요 (2초 부스터)',0:'땅에 닿아도 한 판에 한 번 통통 튀어 올라요',5:'통통한 몸으로 한 번 막아 줘요 (방패 1개)',8:'복슬 꼬리로 두 번 막아 줘요 (방패 2개)'};
 const BASIC_ONLY=ci=>false,NO_ACC=ci=>ci>=9; /* v1.58 새 캐릭터도 의상 12벌·윙슈트 그림 받음(11/28). 등 소품만 아직 없음 */ /* v1.58 새 캐릭터는 아직 기본 비행모자(서 있는 그림)만 있음 → 의상·소품·앉은 그림 대신 기본 그림 */
 const CORDER=[9,1,2,0,3,4,5,6,7,8,10,11,12,13]; /* 캐릭터 화면 순서: 기본 병아리 맨 앞, 구미호 맨 끝 */
 const ART_SZ={penguin:[183,266,182,252],tori:[197,272,190,258],sora:[194,271,191,257],seal:[175,266,176,252],duck:[174,266,172,253],panda:[179,266,179,252],otter:[173,267,175,252],owl:[183,257,183,257],fox:[182,284,199,273],chick:[191,257,191,257],dog:[172,257,172,257],hamster:[173,257,173,257],tiger:[189,257,189,257],gumiho:[201,257,201,257]}; // 뒤 w,h · 앞 w,h(px)
@@ -2510,7 +2510,7 @@ function reset(s0,gen){
   items.forEach(o=>{scene.remove(o.m);if(o.dispose)o.dispose();});items=[];
   const c=CRAFTS[save.sel],z=(DEV_AT&&DEV_AT>=stStart(s0)&&DEV_AT<stStart(s0+1))?DEV_AT:stStart(s0);HX=.7*c.hit;HY=.25*c.hit;
   P={winds:0,fogAt:-1,starsRun:0,stFirst:[],x:0,y:5,z,tx:0,ty:5,alt:6.5,inUp:false,vz:16,c,coins:0,boost:'none',bt:0,bank:0,pitch:0,sx:0,sy:0,stage:s0,shield:c.shield,inv:0,cheer:0,near:0,shake:0,spin:0,cvy:0,ct:0,passed:false,why:'',wet:0,inFog:false};$('wet').style.opacity=0;
-  genZ=z+150;runZ0=z;windZ=z+45;pinchNext=z+rnd(350,500);jackZ=jackRoll(stageOf(z),z);giftZ=giftRoll(stageOf(z),z);
+  genZ=z+150;runZ0=z;windZ=z+45;fogLastZ=z;pinchNext=z+rnd(350,500);jackZ=jackRoll(stageOf(z),z);giftZ=giftRoll(stageOf(z),z);
   if(model)scene.remove(model);model=makeModel(save.sel);scene.add(model);
   skyNow.setHex(STG(s0).sky);scene.fog.color.copy(skyNow);hemi.intensity=.95*STG(s0).light;
   updateChunks(z);if(gen){for(let cz=z+30;cz<z+145;cz+=23)coinLine(cz);genAhead(z);}
@@ -2579,8 +2579,8 @@ function update(dt,ts){
   P.vz=Math.min(32,16+2.4*Math.min(s,6)+2*f)*(c.spd||1)*(P.z-runZ0<150?.85:1)+(boostOn?12:0); if(P.gustT>0&&!boostOn)P.vz*=1-.2*floatK(); /* v1.56 대표 「빨리 쭉 나가는 느낌 아니라고, 둥실거리는 느낌」→ 바람 타면 잠깐 살짝 느려지며(최대 0.8배) 둥실 뜬 느낌 */ /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
   if(P.bubT>0){P.bubT-=dt;P.vz*=.6;P.inFog=true;}
   if(P.dizzy>0){P.dizzy-=dt;const w=Math.min(1,P.dizzy);P.tx=clamp(P.tx+Math.sin(ts*6.5)*8*dt*w,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+Math.cos(ts*4.7)*4.5*dt*w,YL,YH);} // v0.51 담배 연기 어지러움
-  P.wet=P.inFog?Math.min(1,(P.wet||0)+dt*1.5):Math.max(0,(P.wet||0)-dt*.4);P.inFog=false; // v0.22 축축함: 수증기 안에서 차오르고 나오면 약 2.5초에 마름
-  if($('wet'))$('wet').style.opacity=(P.wet*.55).toFixed(2);
+  P.wet=P.inFog&&save.ch!==7?Math.min(1,(P.wet||0)+dt*4):Math.max(0,(P.wet||0)-dt*.4);P.inFog=false; // v0.22 축축함: 수증기 안에서 차오르고 나오면 약 2.5초에 마름
+  if($('wet'))$('wet').style.opacity=Math.min(.98,P.wet*1.3).toFixed(2); /* 「아직 잘 보이는데?」→ 들어가자마자(0.25초) 진해지게 */ /* v1.60 대표 「장애물이 있는지 잘 안 보이게, 그래야 부엉이 스킬이 메리트」 */
   const k=1-Math.exp(-(c.follow*.65*(1-.45*P.wet)+(P.dashT>0?28:0))*dt),ox=P.x,oy=P.y;if(P.dashT>0)P.dashT-=dt;if(P.skCd>0)P.skCd-=dt;{const sk=P.sk||{};if(sk.fn&&P.fN<sk.fn&&P.boost!=='on'){P.fT=(P.fT||0)+dt;if(P.fT>=skCD(sk)){P.fT=0;P.fN++;if(P.boost!=='on')P.boost='ready';}}if(sk.d&&P.dN<sk.d){P.dT=(P.dT||0)+dt;if(P.dT>=dashCD(sk)){P.dT=0;P.dN++;}}if(sk.fn||sk.d)updSkillUI();}
   P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
   P.bank+=((P.x-ox)/dt*-.09-P.bank)*Math.min(1,dt*8);P.pitch+=((P.y-oy)/dt*.08-P.pitch)*Math.min(1,dt*8);
@@ -2622,8 +2622,8 @@ function update(dt,ts){
       if(Math.abs(o.m.position.z-P.z)<.9&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<.95){o.m.visible=false;P.coins+=comboAdd();SFX.coin();}
       continue;}
     if(o.t==='up'){if(o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.x-o.x)<o.r+.55&&P.y<o.y+o.r+.55){P.inUp=true;if(!o.entered){o.entered=true;P.winds++;P.alt=Math.min(YH,P.alt+1.5);P.shake=Math.max(P.shake,.08);P.gustT=GUST; /* 바람 줄기(뒤로 휙)는 빠른 느낌이라 뺌 */ /* v1.56 대표 「바람 탈 때 갑자기 위로 향하면 조종에 방해」→ 위로 미는 힘 없앰(고도 게이지만 채움) */if(Math.random()<.6)P.lookT=1.2;if(P.tut===1)showHint('좋아요! 바람을 타고 둥실~ 떠 있어요');else popup('바람 타고 둥실~');SFX.up();}}continue;}
-    if(o.t==='fog'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn('앞에 수증기!');}
-      if(P.z>=o.zMin&&P.z<=o.zMax&&Math.hypot(P.x-o.x,P.y-o.y)<o.r+.4){P.inFog=true;if(P.fogAt<0)P.fogAt=P.z;if(!o.entered){o.entered=true;popOnce('축축해요! 조종이 둔해져요');}}continue;}
+    if(o.t==='fog'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn('앞에 구름!');}
+      if(P.z>=o.zMin&&P.z<=o.zMax&&Math.hypot(P.x-o.x,P.y-o.y)<o.r+.4){P.inFog=true;if(P.fogAt<0)P.fogAt=P.z;if(!o.entered){o.entered=true;if(save.ch===7)popup('부엉이는 구름 속에서도 잘 보여요!');else popOnce('구름 속이라 앞이 뿌옇고 조종이 둔해져요');}}continue;}
     if(o.t==='side'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn(o.dir>0?'← 옆바람!':'옆바람! →');}
       if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.y-o.yc)<o.hh+.3)nudge(o.dir*o.force*(save.sel<5?2.2:(c.glide<=.8?.5:1))*dt,0);continue;} // v0.30: 대표님 "그 전 비행기들은 옆바람 영향을 많이" → 1~5번 비행기는 2.2배로 밀림
     if(o.t==='obs'&&o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;
