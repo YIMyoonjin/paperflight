@@ -331,7 +331,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   <div class="pill">🪙 <span id="hCoin">0</span><span id="hShield"></span></div>
 </div>
 <div id="altWrap" hidden><div id="altBar"><div id="altFill"></div><div id="altMe"></div></div><div id="altLbl">고도</div></div>
-<div id="pop"></div><div id="combo" hidden></div>
+<div id="pop"></div><img id="momHand" src="art/mom_hand.png" alt="" style="position:fixed;left:0;top:110vh;opacity:0;pointer-events:none;z-index:6;transform-origin:87% 9%"><img id="momOpen" src="art/mom_open.png" alt="" style="position:fixed;left:0;top:110vh;opacity:0;pointer-events:none;z-index:6;transform-origin:50% 35%"><div id="combo" hidden></div>
 <div id="warn"></div>
 <div id="poster" hidden><canvas id="pfx"></canvas><div class="pcard"><b class="ptag">🎉 새로운 맵 오픈! 🎉</b><div class="pwrap"><img id="pImg" alt=""><div id="pPilot"><img id="pAcc" alt="" hidden></div></div><small id="pSt"></small><b class="pname" id="pName"></b><span class="phint">화면을 누르면 계속 날아요</span></div></div>
 <div id="banner"><img id="bnImg" alt="" hidden><small id="bnSt">STAGE 1</small><b id="bnName">놀이터</b><span id="bnSub"></span></div>
@@ -369,7 +369,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.58 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.59 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -411,7 +411,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
     <div class="shead"><h2>캐릭터 · 의상</h2><button id="cBackTop" class="ghost small" type="button">← 뒤로</button></div>
     <p class="sub">눌러서 입혀 볼 수 있어요. 잠금을 풀어야 입고 날아요. <b id="cCoins">0</b> 🪙</p>
     <div id="cview"><div class="stage"><img id="cvImg" alt=""><img id="cvAcc" alt=""></div>
-      <div class="cvinfo"><b id="cvName"></b><span id="cvOut"></span>
+      <div class="cvinfo"><b id="cvName"></b><span id="cvOut"></span><small id="cvAb" style="display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:#e07a00"></small>
         <button id="cvTurn" class="ghost small" type="button">↻ 뒤로 돌려 보기</button>
         <button id="cvUse" type="button">입기</button></div></div>
     <p class="hintc" id="oMsg"></p>
@@ -507,7 +507,7 @@ function attendance(){const t=today();if(save.att.last===t)return null;save.att.
 
 if(!Array.isArray(save.chOwned))save.chOwned=isNew?[9]:[0];if(isNew)save.ch=9;if(!(save.ch>=0&&save.ch<14))save.ch=9; // v0.7: 캐릭터 9종 → v1.58 14종, 새로 시작하면 병아리(대표 「병아리를 기본 캐릭터로」)
 if(!save.chOwned.includes(9))save.chOwned.push(9);
-if(!save.chOwned.includes(1))save.chOwned.push(1); // v0.31: 대표님 "기본 캐릭터는 남자애로" → 토리 무료. 예전에 펭귄 쓰던 사람은 펭귄 그대로 보유
+if(!isNew&&!save.chOwned.includes(1))save.chOwned.push(1); /* v1.59 토리 1500코인: 새로 시작하면 병아리만 */ // v0.31: 대표님 "기본 캐릭터는 남자애로" → 토리 무료. 예전에 펭귄 쓰던 사람은 펭귄 그대로 보유
 
 // ---------- 기체 (손맛 숫자) ----------
 // follow 따라오는 빠르기, hit 부딪힘 판정 크기(작을수록 유리), magnet 동전 끌어당김, boost 부스터 시간(초), shield 방패 수
@@ -541,7 +541,7 @@ const CRAFTS=[
  {id:'para',kind:'para',  name:'패러글라이더',  cost:8000,spd:1.2, follow:7.5,hit:.8, magnet:3,  boost:4,  shield:2,glide:.55,up:1.4, ready:false,desc:'방패 2개 · 바람을 아주 잘 타요'},
  {id:'wing',kind:'wing',  name:'윙슈트',        cost:9000,spd:1.28,follow:9.5,hit:.78,magnet:3,  boost:4.5,shield:2,glide:.52,up:1.4, ready:true,desc:'종이 날개옷을 직접 입고 날아요 · 방패 2개 · 대시 중 무적'}, // v0.87 대표 "점프슈트(윙슈트)도 만들어야"
 ];
-CRAFTS.forEach((c,i)=>{if(c.kind==='paper'||c.kind==='wing')c.icon='icons/'+String(i+1).padStart(2,'0')+'.jpg';});
+CRAFTS.forEach((c,i)=>{if(c.kind==='paper'||c.kind==='wing'||c.kind==='rubber')c.icon='icons/'+String(i+1).padStart(2,'0')+'.jpg';});
 // v0.31: 대표님 확정 가격표(docs/설계_보상경제_초안_v1.md 9절, "한 판 100동전" 가정 → 20판 측정 후 같은 비율로 조정)
 // v0.45: 대표님 "전부 한달은 너무 짧아, (한 달에) 전부 해도 15개" → 6번째부터 약 1.9배. 한 판 동전 77개·하루 15판 기준 15번째 ≈ 30일, 24대 전부 ≈ 140일
 const PLANE_PRICE=[0,40,100,200,350,1000,1300,1700,2300,2900,3400,4200,5000,5700,6500,7500,8500,9500,10500,12000,14500,17000,21000,27000,33000];
@@ -2179,7 +2179,7 @@ const CHARS=[
 ];
 // v0.31: 확정 가격. 여울은 별 30개 또는 한 판 3,000m (별은 ②단계에서 추가)
 // v0.46: 대표님 "캐릭터 값도 다른 게임 참고해서" → 지하철 서퍼처럼 단계마다 약 3배(한 판 77개 기준 20판·60판·150판·400판). 여울은 목표 달성으로만(알토·크로시 비밀 캐릭터 방식)
-[1500,0,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0;CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
+[3000,1500,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0; /* v1.59 대표 「토리도 1500코인, 뽀글이는 3000코인」 */CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
 const RIG=[ // v0.8: 종이 비행기는 앞쪽(기수)에 앉아 두 손으로 앞을 잡음 → 그 부분 종이가 꾸깃
  {seat:[0,.02,.62],hand:[.13,.08,.62],s:.5},{seat:[0,.02,.64],hand:[.13,.08,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},
  {seat:[0,-1.5,-.12],hand:[.26,.72,.06],s:.5},{seat:[0,.02,.4],hand:[.14,.08,.6],s:.5},{seat:[0,.1,.42],hand:[.16,.04,.5],s:.5},{seat:[0,-.42,0],hand:[.34,.75,0],s:.65}];
@@ -2188,6 +2188,8 @@ const ARM2=new THREE.CylinderGeometry(.066,.058,1,12);ARM2.rotateX(Math.PI/2);AR
 const DOWN=new THREE.Vector3(0,-1,0);
 // v0.33: 대표님 "GPT 그림이랑 화풍이 너무 달라" → A안 시험: 날아가는 캐릭터도 GPT 그림(평소 뒷모습, 뒤돌아볼 때 앞모습). false로 바꾸면 공 모양 3D로 돌아감
 const ART_PILOT=true,ART_FILE=['penguin','tori','sora','seal','duck','panda','otter','owl','fox','chick','dog','hamster','tiger','gumiho'];
+/* v1.59 대표 「토리 엄마가 날려준다매 그 모션은 왜 없어?」→ 캐릭터 능력 4개(토리·펭귄·판다·여우) */
+const ABIL={1:'엄마가 출발할 때 힘껏 날려 줘요 (2초 부스터)',0:'땅에 닿아도 한 판에 한 번 통통 튀어 올라요',5:'통통한 몸으로 한 번 막아 줘요 (방패 1개)',8:'복슬 꼬리로 두 번 막아 줘요 (방패 2개)'};
 const BASIC_ONLY=ci=>false,NO_ACC=ci=>ci>=9; /* v1.58 새 캐릭터도 의상 12벌·윙슈트 그림 받음(11/28). 등 소품만 아직 없음 */ /* v1.58 새 캐릭터는 아직 기본 비행모자(서 있는 그림)만 있음 → 의상·소품·앉은 그림 대신 기본 그림 */
 const CORDER=[9,1,2,0,3,4,5,6,7,8,10,11,12,13]; /* 캐릭터 화면 순서: 기본 병아리 맨 앞, 구미호 맨 끝 */
 const ART_SZ={penguin:[183,266,182,252],tori:[197,272,190,258],sora:[194,271,191,257],seal:[175,266,176,252],duck:[174,266,172,253],panda:[179,266,179,252],otter:[173,267,175,252],owl:[183,257,183,257],fox:[182,284,199,273],chick:[191,257,191,257],dog:[172,257,172,257],hamster:[173,257,173,257],tiger:[189,257,189,257],gumiho:[201,257,201,257]}; // 뒤 w,h · 앞 w,h(px)
@@ -2238,7 +2240,7 @@ function pilotSpriteUpd(pl){if(!pl.spr)return;const front=Math.abs(pl.hy)>1.3;pl
 const PNOSE=[1.35,1.5,1.1,1.3,1.65, 1.3,1.4,1.35,1.4,1.35, 1.4,1.45,1.4,1.1,1.3, 1.1,1.25,1.4,1.4,1.7]; // 기수 위치(조종사 자리)
 // v0.14: GPT로 그린 '뒤에서 본 모습' 그림을 그대로 붙인 비행기(사진과 같은 모양). 값=그림 가로·세로(px)
 const USE_SPRITES=true; // false로 바꾸면 예전 3D 접은 모델로 돌아감
-const SPRITES=USE_SPRITES?{0:[480,408,.18],1:[476,346,.18],2:[476,396,.18],3:[504,412,.18],4:[484,414,.18],5:[480,416,.18],6:[452,382,.18],7:[432,410,.18],8:[472,440,.18],9:[500,366,.18],10:[484,326,.337],11:[452,364,.18],12:[488,358,.18],13:[511,286,.18],14:[472,380,.18],15:[482,392,.217],16:[492,424,.18],17:[476,334,.18],18:[496,418,.18],19:[508,434,.18],20:[491,440,.18],21:[512,414,.18]}:{},SPW=2.15,TEXL=new THREE.TextureLoader(),SPTEX={};
+const SPRITES=USE_SPRITES?{0:[480,408,.18],1:[476,346,.18],2:[476,396,.18],3:[504,412,.18],4:[484,414,.18],5:[480,416,.18],6:[452,382,.18],7:[432,410,.18],8:[472,440,.18],9:[500,366,.18],10:[484,326,.337],11:[452,364,.18],12:[488,358,.18],13:[511,286,.18],14:[472,380,.18],15:[482,392,.217],16:[492,424,.18],17:[476,334,.18],18:[496,418,.18],19:[508,434,.18],20:[491,440,.18],21:[512,414,.18],22:[429,512,.36] /* v1.59 대표 「고무동력기도 일러스트로」 */}:{},SPW=2.15,TEXL=new THREE.TextureLoader(),SPTEX={};
 const SPTILT=1.3,ARM_L1=.16,ARM_L2=.16; // v0.22: 그림을 앞으로 눕히는 각도(라디안) · v0.26: 대표님 "앞쪽 아직도 들려있어 수평 잡아" → 1.0(57도)→1.3(74도, 수평에 가깝게. 1.5는 너무 납작해 보여서)
 const SPSC=i=>i<10?1:Math.max(.8,1-.2*(i-9)/10); // v0.21: 1~10번은 같은 크기, 11번부터 조금씩 작게(20번 80%)
 const SPWH=i=>{const sz=SPRITES[i];let w=SPW*SPSC(i),h=w*sz[1]/sz[0];if(h>1.9){w*=1.9/h;h=1.9;}return [w,h];}; // 세로로 긴 그림은 높이를 맞춤
@@ -2418,6 +2420,7 @@ function makeModel(i){const g=new THREE.Group();const m=c=>new THREE.MeshStandar
       g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.35,-.5,-.01),new THREE.Vector3(-.1,-1.2,-.12),new THREE.Vector3(.35,-.5,-.01),new THREE.Vector3(.1,-1.2,-.12),new THREE.Vector3(0,-1,-.01),new THREE.Vector3(0,-1.2,-.12)]),new THREE.LineBasicMaterial({color:0x2c2a33})));}
     else g.add(tri([0,0,1, -1.2,0,-.6, 0,0,-.2,  0,0,1, 0,0,-.2, 1.2,0,-.6],0x5aa9e6));
     const tail=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,1.6),m(0xe4572e));tail.position.set(0,oi===4?-1.2:0,-1.2);g.add(tail);g.userData.tail=tail;
+  }else if(oi===6&&SPRITES[i]){spriteModel(g,i);
   }else if(oi===6){ // 고무동력기
     const wood=m(0xd9a868);const body=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,2.1),wood);g.add(body);
     for(let k=0;k<9;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.045,.018,6,10),m(0x8a4a2a));r.position.set(0,-.1,-.8+k*.2);r.rotation.y=Math.PI/2;g.add(r);} // 감은 고무줄
@@ -2590,9 +2593,16 @@ function update(dt,ts){
   if(boostOn)P.alt=Math.min(YH,P.alt+1.5*dt);
   if(P.ty>P.alt)nudge(0,P.alt-P.ty);
   if(P.alt<2.6&&!P.inUp&&P.z-runZ0>60)warn('고도가 낮아요! 바람을 찾아요');
-  if(P.y<.5){crash(null,'땅에 내려앉았어요');return;}
+  if(P.y<.5){if(save.ch===0&&!P.bounced){P.bounced=1;P.y=.55;P.ty=Math.min(YH,4.2);P.alt=Math.max(P.alt,Math.min(YH,4.6));P.inv=Math.max(P.inv,1);P.shake=.25;comboEnd();popup('뽀글이가 통통 튀어 올랐어요!');SFX.shield();}else{crash(null,'땅에 내려앉았어요');return;}}
   P.inUp=false;
-  if(boostOn){P.bt-=dt;if(P.bt<=0){P.boost=P.fN>0?'ready':'used';$('skfx').className='';updSkillUI();}}
+  if(P.momT>0){P.momT+=dt;const h=$('momHand'),u=P.momT;if(u>=.42&&!P.momB&&P.boost!=='on'){P.momB=P.boost;P.boost='on';P.bt=2;P.alt=Math.min(YH,P.alt+1.2);P.shake=.15;popup('엄마가 힘껏 날려 줬어요!');SFX.boost();updSkillUI();}
+    if(h&&model){/* v1.59 대표 「이 영상 첫 부분처럼」: 1인칭으로 오른쪽 아래에서 팔이 비스듬히 올라와 손끝으로 꼬리를 집음 → 앞으로 휙 밀며 놓음(부스터) → 활짝 편 손바닥이 오른쪽 아래로 내려가며 사라짐 */
+      const o=$('momOpen'),v=model.position.clone().project(camera),r=cv.getBoundingClientRect(),sx=r.left+(v.x+1)/2*r.width,sy=r.top+(1-v.y)/2*r.height,H=Math.min(innerHeight*.42,innerWidth*.8),W=H*244/520;
+      if(u<.42){const a=Math.min(1,u/.3),e=1-Math.pow(1-a,3),t=u>.3?(u-.3)/.12:0;
+        h.style.width=W+'px';h.style.left=(sx-.87*W+(1-e)*H*.75)+'px';h.style.top=(sy-.2*H+(1-e)*H*.95-t*H*.12)+'px';h.style.transform='scale('+(1-.12*t).toFixed(3)+') rotate('+(-18+e*10).toFixed(1)+'deg)';h.style.opacity=e.toFixed(2);if(o)o.style.opacity=0;}
+      else{h.style.opacity=0;if(o){const t=Math.min(1,(u-.42)/.55),q=t*t,OH=H*1.05,OW=OH*283/520;o.style.width=OW+'px';o.style.left=(sx-.5*OW+H*.05+q*H*.7)+'px';o.style.top=(sy-.35*OH-H*.1+q*H*.9)+'px';o.style.transform='rotate('+(-14+q*18).toFixed(1)+'deg)';o.style.opacity=(t<.15?t/.15:1-Math.max(0,(t-.55)/.45)).toFixed(2);}}}
+    if(u>1){P.momT=0;if(h)h.style.opacity=0;const o=$('momOpen');if(o)o.style.opacity=0;}}
+  if(boostOn){P.bt-=dt;if(P.bt<=0){P.boost=P.fN>0?'ready':(P.momB?(P.momB==='ready'?'used':P.momB):'used');P.momB=0;$('skfx').className='';updSkillUI();}}
   if(P.gustT>0)P.gustT-=dt;if(P.magT>0)P.magT-=dt;if(P.comboT>0){P.comboT-=dt;if(P.comboT<=0)comboEnd();}if(P.inv>0)P.inv-=dt;if(P.cheer>0)P.cheer-=dt;if(P.lookT>0)P.lookT-=dt;
   tutorial(dt);
   // 스테이지 넘어감
@@ -2628,7 +2638,7 @@ function update(dt,ts){
       if(Math.hypot(ex/(q.r+HX+NEAR),ey/(q.r+HY+NEAR),ez/(q.r+HZ))<1)r=Math.max(r,1);}
     if(r<2&&o.custom)r=Math.max(r,o.custom());
     if(r===2){o.hitF=true;if(safe)continue;
-      if(P.shield>0){P.shield--;P.inv=1.3;comboEnd();popup('방패가 막았어요!');SFX.shield();P.shake=.3;continue;}
+      if(P.shield>0){P.shield--;P.inv=1.3;comboEnd();popup(save.ch===5?'판이가 몸으로 막았어요!':save.ch===8?'여울이 꼬리가 막았어요!':'방패가 막았어요!');SFX.shield();P.shake=.3;continue;}
       crash(msg||o.name);return;}
     if(r===1)o.nearF=true;
   }
@@ -2653,7 +2663,7 @@ function tutorial(dt){if(P.tut>=3){skillGuide(dt);return;}
   else if(P.tut===1){if(P.z>P.firstUpEnd){P.tut=2;P.tutT=3;showHint(save.invY?'왼쪽으로 끌면 왼쪽 ←<br>아래로 끌면 올라가요 ↑':'끄는 방향으로 날아요<br>위로 끌면 위로 ↑ · 왼쪽은 왼쪽 ←');}}
   else{P.tutT-=dt;if(P.tutT<=0){P.tut=3;hideHint();if(!save.tutDone){save.tutDone=1;store();}}}}
 function nudge(dx,dy){P.tx=clamp(P.tx+dx,-XW(P.z),XW(P.z));P.ty+=dy;if(drag){drag.tx+=dx;drag.ty+=dy;}}
-function crash(why,full){state='crash';release();P.why=full||(why+'에 부딪혔어요');P.cvy=4;P.ct=0;P.shake=.5;SFX.crash();try{navigator.vibrate&&navigator.vibrate(140)}catch(e){}}
+function crash(why,full){state='crash';P.momT=0;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}release();P.why=full||(why+'에 부딪혔어요');P.cvy=4;P.ct=0;P.shake=.5;SFX.crash();try{navigator.vibrate&&navigator.vibrate(140)}catch(e){}}
 function crashUpdate(dt){if(!(dt>0))return;P.ct+=dt;P.vz*=Math.pow(.12,dt);P.z+=P.vz*dt;P.cvy-=18*dt;P.y=Math.max(.35,P.y+P.cvy*dt);P.spin+=dt*9;if(P.ct>.9)end();}
 /* v1.12 대표 「게임할 때 글씨 계속 나오는 거 불편해, 처음 한 번이면 족해」: 알림·설명 글씨는 이 폰에서 처음 한 번만(소리는 그대로) */
 function seenOnce(k){save.txt=save.txt||{};if(save.txt[k])return false;save.txt[k]=1;store();return true;}
@@ -2764,6 +2774,7 @@ function fillShop(id,msg){const box=$(id),i=nextCraft();box.innerHTML='';
     box.append(b);}}
 function start(s0){audioInit();reset(s0,true);P.t0=performance.now();runStartSt=s0+1;state='play';drag=null;tapOK=false;show(null);P.sk=skOf(save.sel);P.fN=P.sk.fn||0;P.dN=P.sk.d||0;P.fT=0;P.dT=0;skUI='';$('skfx').className='';P.boost=P.fN?'ready':'none';P.skCd=0;P.dashT=0;P.skUsed=0;P.skShown=0;P.combo=0;P.comboT=0;P.comboMax=0;P.magT=0;$('combo').hidden=true;P.skG=(P.fN||P.dN)&&((save.skSeen||{})[save.sel]||0)<1?0:-1;updSkillUI(); // v0.29: 대표님 "부스터는 10번째 비행기부터"
   $('hint').hidden=true;P.tut=save.tutDone?3:0;P.tutT=1.6;{const ni=nextCraft();P.buyTold=ni===null||save.coins>=CRAFTS[ni].cost;}
+  P.bounced=0;P.momT=save.ch===1?.01:0;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}P.momB=0;if(save.ch===5)P.shield+=1;if(save.ch===8)P.shield+=2;
   stageBanner(s0,(s0>0?'여기서부터 이어해요!':STG(s0).sub)+(P.shield>0?' · 🛡️ 방패 '+P.shield+'개':''));bannerT=STG(s0).card?3.2:1.5;SFX.ui();}
 // v0.31: 판 기록(측정). 판마다 거리·먹은 동전·시간 등을 저장 → 대표님 20판 평균으로 가격을 같은 비율로 조정
 const RKEY='paperflight_runs';
@@ -2908,18 +2919,18 @@ function img(src,cls,box){const im=new Image();im.alt='';im.decoding='async';if(
   if(box){const k=box/PIC_MAX,fit=()=>{if(im.naturalHeight)im.style.height=Math.round(im.naturalHeight*k)+'px';};im.onload=fit;}
   im.src=src;return im;}
 function pic(src,cls,box){const d=document.createElement('div');d.className='pic';d.append(img(src,cls,box));return d;}
-function viewUpd(){const v=VIEW,c=CHARS[v.ch],o=OUTFITS[v.out],sec=o.secret&&!outOwned(v.out)&&!v.acc,iv=$('cvImg');
+function viewUpd(){const v=VIEW,c=CHARS[v.ch],o=OUTFITS[v.out],sec=false,iv=$('cvImg');
   const ac=$('cvAcc'),S=170/PIC_MAX,ap=ACC_POS[ART_FILE[v.ch]]||[110,108,0,98];ac.style.display='none';
   iv.onload=()=>{iv.style.height=Math.round(iv.naturalHeight*S)+'px';};iv.src=artSrc(v.ch,v.out,v.acc,v.back);iv.className=sec?'shadow':'';
   if(v.acc&&v.back){ac.onload=()=>{const h=ap[0]*S,w=ac.naturalWidth*h/ac.naturalHeight;ac.style.height=h+'px';ac.style.width=w+'px';ac.style.left=(62+ap[2]*S-w/2)+'px';ac.style.bottom=(ap[1]*S-h/2)+'px';ac.style.display='block';};ac.src=accSrc(v.ch);if(ac.complete&&ac.naturalWidth)ac.onload();}
-  $('cvName').textContent=c.name;$('cvOut').textContent=(sec?'??? (비밀 의상)':o.name)+(v.acc?' + '+ACC_NAME[v.ch]:'');
+  $('cvName').textContent=c.name;$('cvAb').textContent=ABIL[v.ch]?'✨ 능력: '+ABIL[v.ch]:'';$('cvOut').textContent=(sec?'??? (비밀 의상)':o.name)+(v.acc?' + '+ACC_NAME[v.ch]:'');
   $('cvTurn').textContent=v.back?'↻ 앞으로 돌려 보기':'↻ 뒤로 돌려 보기';
   const b=$('cvUse'),chOk=save.chOwned.includes(v.ch),okO=outOwned(v.out),okA=!v.acc||accOwned(v.ch);
   const same=v.ch===save.ch&&(BASIC_ONLY(v.ch)||v.out===save.outfit&&(!!v.acc)===!!(save.acc&&accOwned(save.ch)));
   b.className='';b.disabled=true;
   if(!chOk)b.textContent='🔒 캐릭터를 먼저 열어요';
   else if(!okO){if(o.star){b.textContent='★'+o.star+'으로 사기 (내 별 '+save.stars+')';b.disabled=save.stars<o.star;b.className='gold';}
-    else b.textContent=o.secret?'🔒 특별한 목표를 이루면 열려요':'🔒 '+o.ev+' 이벤트 때 열려요';}
+    else b.textContent=o.secret?'🔒 특별한 목표를 이루면 열려요':'🔒 이벤트 기간이 아닙니다';}
   else if(v.acc&&!okA){b.textContent='소품 ★'+ACC_STAR+'으로 사기 (내 별 '+save.stars+')';b.disabled=save.stars<ACC_STAR;b.className='gold';}
   else if(same)b.textContent='입고 있어요 ✓';
   else{b.textContent='이걸로 입기';b.disabled=false;}
@@ -2945,9 +2956,9 @@ function tile(src,name,lock,shadow,eq,onclick){const d=document.createElement('b
   if(eq){const e=document.createElement('span');e.className='eq';e.textContent='입는 중';d.append(e);}
   d.setAttribute('aria-label',name+(lock?' (잠김)':''));d.onclick=onclick;return d;}
 function outfitsFill(){const v=VIEW,L=$('olist');L.innerHTML='';
-  OUTFITS.forEach((o,i)=>{if(BASIC_ONLY(v.ch)&&i)return;const lock=!outOwned(i),sec=o.secret&&lock;
-    L.append(tile(artSrc(v.ch,i,0,false),sec?'???':o.name+(lock?(o.star?' ★'+o.star:' · '+o.ev):''),lock,sec,v.ch===save.ch&&i===save.outfit,()=>{SFX.ui();VIEW.out=i;viewUpd();
-      $('oMsg').textContent=lock?(sec?'비밀 의상이에요. 특별한 목표를 이루면 열려요 🔒':o.ev?'「'+o.name+'」 입혀 보는 중 · '+o.ev+' 이벤트 기간에만 얻을 수 있어요':'「'+o.name+'」 입혀 보는 중 · 별 ★'+o.star+'로 살 수 있어요'):'';}));});
+  OUTFITS.forEach((o,i)=>{if(BASIC_ONLY(v.ch)&&i)return;const lock=!outOwned(i),sec=false; /* v1.59 대표 「특공대도 보여줘, 실루엣 말고」 */
+    L.append(tile(artSrc(v.ch,i,0,false),o.name+(lock?(o.star?' ★'+o.star:o.secret?' · 비밀':' · '+o.ev):''),lock,sec,v.ch===save.ch&&i===save.outfit,()=>{SFX.ui();VIEW.out=i;viewUpd();
+      $('oMsg').textContent=lock?(o.secret?'비밀 의상이에요. 특별한 목표를 이루면 열려요 🔒':o.ev?'「'+o.name+'」 입혀 보는 중 · 이벤트 기간이 아닙니다 ('+o.ev+' 이벤트 때 열려요)':'「'+o.name+'」 입혀 보는 중 · 별 ★'+o.star+'로 살 수 있어요'):'';}));});
   const A=$('alist');A.innerHTML='';if(NO_ACC(v.ch)){$('oMsg').textContent='';return;}
   A.append(tile(artSrc(v.ch,0,0,true),'없음',false,false,false,()=>{SFX.ui();VIEW.acc=0;VIEW.back=false;viewUpd();$('oMsg').textContent='';}));
   A.append(tile(accSrc(v.ch),ACC_NAME[v.ch]+(accOwned(v.ch)?'':' ★'+ACC_STAR),!accOwned(v.ch),false,!!(v.ch===save.ch&&save.acc&&accOwned(save.ch)),()=>{SFX.ui();VIEW.acc=1;VIEW.back=true;viewUpd();
