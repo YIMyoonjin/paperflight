@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#bfe6f5">
 <link rel="icon" type="image/png" href="app_icon/icon-192.png">
 <link rel="apple-touch-icon" href="app_icon/icon-192.png">
-<title>Paper Flight</title>
+<title>떴다떴다 종이비행기</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -34,12 +34,12 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 #altFill{position:absolute;left:0;right:0;bottom:0;height:60%;background:var(--ok)}
 #altMe{position:absolute;left:0;right:0;height:3px;background:var(--ink);bottom:50%}
 #altLbl{font-family:var(--display);font-size:13px;margin:3px -10px 0;color:var(--ink);text-shadow:0 1px 0 #fff,0 0 4px #fff}
-#pop{position:fixed;left:50%;top:30%;transform:translateX(-50%);font-family:var(--display);color:var(--paper);font-size:30px;
+#pop.sk{font-size:40px;text-shadow:none} #pop.sk i{font-style:normal;display:inline-block;margin:0 .1em;text-shadow:3px 0px 0 #2a1d3a,-3px 0px 0 #2a1d3a,0px 3px 0 #2a1d3a,0px -3px 0 #2a1d3a,2px 2px 0 #2a1d3a,-2px 2px 0 #2a1d3a,2px -2px 0 #2a1d3a,-2px -2px 0 #2a1d3a,4px 5px 0 #2a1d3a,3px 5px 0 #2a1d3a,5px 4px 0 #2a1d3a;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)} #pop.sk i:nth-child(4n+1){color:#ffd23f}#pop.sk i:nth-child(4n+2){color:#ff6fc8}#pop.sk i:nth-child(4n+3){color:#3fdbe6}#pop.sk i:nth-child(4n+4){color:#b47cff} /* v1.63 대표 사진: 단어마다 노랑·분홍·하늘·보라, 굵은 테두리, 바탕 띠 없음 */ #pop{position:fixed;left:50%;top:30%;transform:translateX(-50%);font-family:var(--display);color:var(--paper);font-size:30px;
   text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
-#wet{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(ellipse at center,rgba(247,250,253,.91) 0%,rgba(242,246,250,.96) 50%,rgba(234,240,246,1) 100%);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)} /* v1.60 대표 「보이긴 해야 돼, 앞이」: 장애물은 흐릿한 덩어리로만 */ /* v1.60 대표 「구름 들어가면 시야가 흐려지던가」→「조금 더 뿌옇게 잘 안 보이게」 */
+#dz{position:fixed;left:-25vmax;top:-25vmax;width:calc(100vw + 50vmax);height:calc(100vh + 50vmax);pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 35%,rgba(200,204,196,.8) 0,rgba(200,204,196,0) 16%),radial-gradient(circle at 68% 30%,rgba(190,195,186,.75) 0,rgba(190,195,186,0) 14%),radial-gradient(circle at 62% 68%,rgba(205,208,200,.8) 0,rgba(205,208,200,0) 17%),radial-gradient(circle at 33% 66%,rgba(185,190,180,.7) 0,rgba(185,190,180,0) 13%),radial-gradient(circle,rgba(0,0,0,0) 35%,rgba(160,166,156,.5) 75%);filter:blur(14px)} #wet{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(ellipse at center,rgba(247,250,253,.91) 0%,rgba(242,246,250,.96) 50%,rgba(234,240,246,1) 100%);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)} /* v1.60 대표 「보이긴 해야 돼, 앞이」: 장애물은 흐릿한 덩어리로만 */ /* v1.60 대표 「구름 들어가면 시야가 흐려지던가」→「조금 더 뿌옇게 잘 안 보이게」 */
 #warn{position:fixed;left:50%;top:24%;transform:translateX(-50%);font-family:var(--display);font-size:24px;color:#fff;
   text-shadow:2px 2px 0 var(--accent),-1px -1px 0 var(--ink);pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
-#banner{position:fixed;left:0;right:0;top:22%;text-align:center;pointer-events:none;opacity:0;transform:scale(.6);
+#banner{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 52px);text-align:center;pointer-events:none;opacity:0;transform:scale(.6);
   transition:opacity .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
 #banner.show{opacity:1;transform:scale(1)}
 /* v0.65 대표님 "맵이 생길 때마다 포스터 뜨면서 새 맵 오픈, 축하 폭죽" */
@@ -56,9 +56,9 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 #poster .pname{display:block;font-family:var(--display);font-size:clamp(30px,9vw,46px);color:var(--paper);text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink)}
 #poster .phint{display:block;margin-top:10px;font-size:14px;color:#fff;opacity:.85}
 @keyframes pfade{from{opacity:0}to{opacity:1}}@keyframes ppop{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}@keyframes pbob{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.05)}}
-#banner small{display:block;font-family:var(--display);font-size:24px;color:var(--coin);text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink)}
-#banner b{display:block;font-family:var(--display);font-size:46px;font-weight:400;color:var(--paper);text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink)}
-#banner span{display:inline-block;font-family:var(--display);font-size:17px;color:var(--paper);background:rgba(44,42,51,.55);border-radius:12px;padding:4px 12px;margin-top:6px}
+#banner small{display:block;font-family:var(--display);font-size:16px;color:var(--coin);text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink)}
+#banner b{display:block;font-family:var(--display);font-size:28px;font-weight:400;color:var(--paper);text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink)}
+#banner span{display:inline-block;font-family:var(--display);font-size:13px;color:var(--paper);background:rgba(44,42,51,.55);border-radius:12px;padding:4px 12px;margin-top:6px}
 #banner span:empty{display:none}
 #bnImg{display:block;width:min(80vw,440px);aspect-ratio:16/9;object-fit:cover;margin:0 auto 8px;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)} /* v0.56 맵 그림 카드 */
 #boost{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:84px;height:84px;border-radius:50%;
@@ -324,7 +324,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
 #chars.sb .card .chr button:disabled{background:#c3c8dc;color:#5a6080}
 </style>
 
-<canvas id="c"></canvas><div id="wet"></div>
+<canvas id="c"></canvas><div id="wet"></div><div id="dz"></div>
 <div class="hud" id="hud" hidden>
   <div class="pill"><span id="hDist">0</span>m</div>
   <div id="stWrap"><div id="stLbl">STAGE 1 · 놀이터</div><div id="stBar"><div id="stFill"></div><div id="stBest"></div></div></div>
@@ -369,7 +369,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.60 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.63 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -507,7 +507,7 @@ function attendance(){const t=today();if(save.att.last===t)return null;save.att.
 
 if(!Array.isArray(save.chOwned))save.chOwned=isNew?[9]:[0];if(isNew)save.ch=9;if(!(save.ch>=0&&save.ch<14))save.ch=9; // v0.7: 캐릭터 9종 → v1.58 14종, 새로 시작하면 병아리(대표 「병아리를 기본 캐릭터로」)
 if(!save.chOwned.includes(9))save.chOwned.push(9);
-if(!isNew&&!save.chOwned.includes(1))save.chOwned.push(1); /* v1.59 토리 1500코인: 새로 시작하면 병아리만 */ // v0.31: 대표님 "기본 캐릭터는 남자애로" → 토리 무료. 예전에 펭귄 쓰던 사람은 펭귄 그대로 보유
+if(!save.t159){if(!isNew&&!save.chOwned.includes(1))save.chOwned.push(1);save.t159=1;} /* v1.61 QA: 새 사용자가 두 번째 켤 때 토리를 공짜로 받던 버그 → 한 번만(옛 사용자만) */ /* v1.59 토리 1500코인: 새로 시작하면 병아리만 */ // v0.31: 대표님 "기본 캐릭터는 남자애로" → 토리 무료. 예전에 펭귄 쓰던 사람은 펭귄 그대로 보유
 
 // ---------- 기체 (손맛 숫자) ----------
 // follow 따라오는 빠르기, hit 부딪힘 판정 크기(작을수록 유리), magnet 동전 끌어당김, boost 부스터 시간(초), shield 방패 수
@@ -573,7 +573,7 @@ const STAGES=[
  {name:'광화문 돌담길',len:4200,zz:1,blk:[['art/gw_wall','art/gw_wall',7,0x8a8478],['art/gw_hall','art/gw_wall',9.5,0xb5523e],[['gs/shop_super','gs/shop_book','gs/shop_cafe','gs/shop_market'],'art/kr_house_s',7,0x8f3f2e]] /* v1.47 대표 「1,3,4,6 넣고」: 동네 슈퍼·서점·한옥 카페·통인시장 입구(작은 가게만) · v1.46 대표 「회사 건물 같은 건 넣지 마」: 사무실·가게 빌딩 뺌(돌담·전각만, 동네 가게는 그림 정한 뒤) */,pinch:1,  sub:'광화문 문으로 쏙! 돌담길을 날아요', sky:0xb5dcf5,side:0xcdbf9f,lane:0xc9bea6,light:1,  pool:['gate','guards','bend','haechi','ginkgo','tourists','zig','statue','guards','gate','bend','ginkgo','statue'],easy:['tourists','haechi'],deco:'gwang'},
  {name:'퇴근길',len:3700,fork:1,blk:[['art/ct_shop','art/ct_shop_s',9.5,0x5c6470],['art/dk_food','art/dk_food_s',9.5,0x4a4458],['gs/shop_barber','art/ct_shop_s',7,0x5c6470]] /* v1.47 대표 「퇴근길에 이발소」 */, sub:'퇴근길 먹자골목! 취한 아저씨 조심', sky:0xe48a72,side:0x4d4f5a,lane:0x4d4f5a,light:.8,pool:['bend','drunk','drinkers','smoker','bend','alleycar','drunk','pigeonup','drinkers','smoker','bend','sparrowdrop'] /* v1.43 대표 「도로 한가운데 전봇대는 말이 안 돼, 담배 피는 직장인으로」 */,easy:['pigeonup','drunk'],deco:'city',xl:4},
  {name:'전통시장',len:4200,zz:1,blk:[['art/kr_house','art/kr_house_s',9.5,0x8f3f2e],['art/kr_villa','art/kr_villa_s',9.5,0x8f3f2e]],      sub:'좁은 시장길! 리어카와 김 조심',   sky:0xa9d8f2,side:0x7a6a58,lane:0x7a6a58,light:.95,far:'art/far_market',pool:['cart','haggle','bend','hanging','steam','clothbike','zig','cart','hanging','haggle','bend','steam','clothbike','pigeonup'],easy:['haggle','cart'],deco:'market',xl:4.5},
- {name:'좁은 골목길',len:3700,   sub:'더 좁은 골목! 꺾고 또 꺾어요',   sky:0xb3c2cc,side:0x8a8078,lane:0x8a8078,light:.9,  pool:['bend','bend','kidsrun','alleycar','steps','bend','clothes','pigeonup','sparrowdrop','wall','bend','alleycar'],fork:1,easy:['pigeonup','kidsrun'],deco:'alley2',xl:3.5},
+ {name:'좁은 골목길',len:3700,   sub:'더 좁은 골목! 꺾고 또 꺾어요',   sky:0xb3c2cc,side:0x8a8078,lane:0x8a8078,light:.9,  pool:['bend','bend','kidsrun','alleycar','steps','bend','clothes','pigeonup','badminton','sparrowdrop','wall','bend','alleycar','badminton'],fork:1,easy:['pigeonup','kidsrun'],deco:'alley2',xl:3.5},
  // v0.50: 대표님 "2·3·4번이 다 같은 동네, 골목에 정글짐이 왜 나와" → 3번은 좁고 꺾이는 골목(놀이기구 없음), 4번은 밤 지붕 위
  // v0.59: 대표님 "별빛 지붕(지붕 바다)은 내가 만들려던 게 아냐 → 좁은 골목길로 대체. 지붕 맵은 지우지 말고 킵" → 아래 줄은 보관(주석), 4번 = 좁은 골목길
  //{name:'별빛 지붕 길',  sub:'밤하늘 아래 지붕 위를 날아요',  sky:0x2c3566,side:0x2a3044,lane:0x343c58,light:.8, pool:['tanks','antennas','chimneys','clothes','pigeons','tanks','antennas','chimneys'],easy:['pigeons','chimneys'],deco:'roof'},
@@ -773,7 +773,7 @@ function updateChunks(z){const k0=Math.floor(z/CH)-1,k1=Math.floor((z+180)/CH);
 let items=[],genZ=0,runZ0=0,windZ=0,fogLastZ=0,pinchNext=0,jackZ=-1,giftZ=-1;
 // v0.91 대표 「대박 구간은 놀이터만이 아니라 가끔, 아주 가끔」: 맵마다 25% 확률로 한 번, 그 맵 600m~끝 400m 전 사이 아무 곳
 /* v1.11 대표 「보물 상자 너무 자주 나와」→ 맵당 0~1개: 반반 확률, 나오면 맵 안 아무 곳 한 번 */
-function giftRoll(s,from){if(Math.random()>=.5)return -1;const a=stStart(s)+(s===0?350:400),b=stStart(s)+stLen(s)-250;return b>a?Math.max(from+200,rnd(a,b)):-1;}
+function giftRoll(s,from){if(Math.random()>=(save.ch===10?1:.5))return -1; /* v1.61 백구 보물 냄새: 맵마다 황금 상자 꼭 */const a=stStart(s)+(s===0?350:400),b=stStart(s)+stLen(s)-250;return b>a?Math.max(from+200,rnd(a,b)):-1;}
 function jackRoll(s,from){if(Math.random()>=.25)return -1;const a=stStart(s)+600,b=stStart(s)+stLen(s)-400;return b>a?Math.max(from+250,rnd(a,b)):-1;}
 function obs(name){const g=new THREE.Group();scene.add(g);const o={t:'obs',m:g,name,boxes:[],sph:[],custom:null,upd:null,zMin:1e9,zMax:-1e9,nearF:false,hitF:false,done:false};items.push(o);return o;}
 function hb(o,x,y,z,hx,hy,hz,msg){const b={x,y,z,hx:hx*.88,hy:hy*.88,hz,msg};o.boxes.push(b);o.zMin=Math.min(o.zMin,z-hz);o.zMax=Math.max(o.zMax,z+hz);return b;}
@@ -1725,6 +1725,16 @@ function bDrunk(z){const o=obs('취한 아저씨'),W=XW(z),n=1+(Math.random()<.5
   o.upd=(t,dt)=>{for(const d of D){if(state==='play'&&d.z>P.z+1){d.z-=(dt||0)*1.5;d.x+=clamp(P.x-d.x,-1,1)*(dt||0)*1.2;}
     const W=XW(d.z),x=clamp(d.x+Math.sin(t*1.7+d.ph)*1.3,-W,W);d.g.position.set(x,0,d.z);d.g.userData.pv.rotation.z=Math.sin(t*2.3+d.ph)*.22;d.s.x=x;d.s.z=d.z;
     if(state==='play'&&!warned&&d.z>P.z&&(d.z-P.z)/P.vz<1.3){warned=true;warn('취한 아저씨가 비틀비틀!');}}};o.upd(0,0);}
+/* v1.62 대표 「좁은 골목길에 양쪽에 서서 배드민턴 치는 사람 둘, 셔틀콕 천천히 핑퐁, 사이로 지나갈 수 있게」: 골목 양쪽 끝에 대학생·운동하는 언니(그림 art/bm_*), 셔틀콕이 1.8초에 한 번 포물선으로 오감. 사람은 벽 쪽이라 가운데 길은 비고, 셔틀콕은 작아서 위·아래·지나간 자리로 통과 */
+Object.assign(ASZ,{'art/bm_a':[245,420],'art/bm_a2':[369,420],'art/bm_b':[268,420],'art/bm_b2':[389,420],'art/shuttle':[273,286]});
+function bBadminton(z){const o=obs('배드민턴'),W=XW(z),xa=W-.35,xb=-(W-.35),H=2.5 /* 화면에선 +x가 왼쪽: 대학생은 왼쪽(오른쪽 봄), 언니는 오른쪽(왼쪽 봄) → 마주 봄 */,ph=rnd(0,1),T=1.8;
+  const A=[paper(o.m,'art/bm_a',H,xa,0,z,{L:4,th:.3}),paper(o.m,'art/bm_a2',H,xa-.35,0,z,{L:4,th:.3})],B=[paper(o.m,'art/bm_b',H,xb,0,z,{L:4,th:.3}),paper(o.m,'art/bm_b2',H,xb+.35,0,z,{L:4,th:.3})];
+  hb(o,xa,1.1,z,.45,1.1,.45,'배드민턴 치는 대학생');hb(o,xb,1.1,z,.45,1.1,.45,'배드민턴 치는 언니');
+  const sh=paper(o.m,'art/shuttle',.85,0,0,z,{L:2,th:.05,shadow:false}),ss=hs(o,0,2.4,z,.3,'셔틀콕');let warned=false;
+  o.upd=t=>{const k=(t/T+ph),n=Math.floor(k),u=k-n,dir=n%2?-1:1,x0=dir>0?xa-.9:xb+.9,x1=dir>0?xb+.9:xa-.9,x=x0+(x1-x0)*u,y=2.1+1.7*Math.sin(Math.PI*u);
+    sh.position.set(x,y-.42,z);sh.userData.pv.rotation.z=dir*(.6-1.2*u);ss.x=x;ss.y=y;
+    const ha=dir>0?u<.14:u>.86,hb2=dir>0?u>.86:u<.14;A[0].visible=!ha;A[1].visible=ha;B[0].visible=!hb2;B[1].visible=hb2;
+    if(state==='play'&&!warned&&z>P.z&&(z-P.z)/P.vz<1.4){warned=true;warn('배드민턴 셔틀콕 조심!');}};o.upd(0);}
 function bDrinkers(z){const o=obs('노상 술자리'),W=XW(z),side=Math.random()<.5?-1:1,x=side*(W-1.5),g=paper(o.m,'art/dk_table',2.6,x,0,z,{L:4,th:.6}),w=g.userData.w;
   hb(o,x,1.1,z,Math.min(w*.45,1.9),1.1,.8,'술자리');
   paper(o.m,'art/dk_pocha',4.4,side*(W+.6),0,z+2.6,{L:4,th:1,shadow:false});
@@ -1955,7 +1965,7 @@ const DECO={hgTunnel:decoHgTunnel,hgForest:decoHgForest,hangang:decoHangang,mark
 const BUILD={slide:bSlide,swing:bSwing,gym:bGym,seesaw:bSeesaw,balls:bBalls,sandball:bSandBall,
   houses:bHouses,clothes:bClothes,wires:bWires,wall:bWall,pots:bPots,pigeons:bPigeons,
   goal:bGoal,kickwall:bKickWall,adboard:bAdBoard,scarecrows:bScarecrows,dragonflies:bDragonflies,bales:bBales,rocks:bRocks,branch:bBranch,bridge:bBridge,fish:bFish,tram:bTram,crowd:bCrowd,signs:bSigns,rickshaw:bRickshaw,
-  cars:bCars,smoker:bSmoker,sparrowdrop:bSparrowDrop,horse:bHorse,bikes:bBikes,pggap:bPgGap,horsezig:bHorseZig,ballwall:bBallWall,frogs:bFrogs,fishskip:bFishSkip,sandplay:bSandPlay,fishbread:bFishBread,cheer:bCheer,gift:(z,f,s)=>placeGift(s===0?z:z,s,XW(z)),pgslalom:bPgSlalom,kites:bKites,scooter:bScooter,bubbles:bBubbles,picnic:bPicnic,dogwalk:bDogwalk,marathon:bMarathon,balloonarch:bBalloonArch,joggers:bJoggers,underbridge:bUnderBridge,cart:bCart,clothbike:bClothBike,haggle:bHaggle,hanging:bHanging,steam:bSteam,gate:bGate,guards:bGuards,haechi:bHaechi,ginkgo:bGinkgo,tourists:bTourists,statue:bStatue,drunk:bDrunk,drinkers:bDrinkers,poles:bPoles,alleycar:bAlleyCar,dribble:bDribble,keeper:bKeeper,tractor:bTractor,ducks:bDucks,pigeonup:bPigeonUp,kidsrun:bKidsRun,bend:bBend,zig:bZig,fork:z=>{},steps:bSteps,tanks:bTanks,antennas:bAntennas,chimneys:bChimneys};
+  cars:bCars,smoker:bSmoker,sparrowdrop:bSparrowDrop,horse:bHorse,bikes:bBikes,pggap:bPgGap,horsezig:bHorseZig,ballwall:bBallWall,frogs:bFrogs,fishskip:bFishSkip,sandplay:bSandPlay,fishbread:bFishBread,cheer:bCheer,gift:(z,f,s)=>placeGift(s===0?z:z,s,XW(z)),pgslalom:bPgSlalom,kites:bKites,scooter:bScooter,bubbles:bBubbles,picnic:bPicnic,dogwalk:bDogwalk,marathon:bMarathon,balloonarch:bBalloonArch,joggers:bJoggers,underbridge:bUnderBridge,cart:bCart,clothbike:bClothBike,haggle:bHaggle,hanging:bHanging,steam:bSteam,gate:bGate,guards:bGuards,haechi:bHaechi,ginkgo:bGinkgo,tourists:bTourists,statue:bStatue,drunk:bDrunk,drinkers:bDrinkers,poles:bPoles,alleycar:bAlleyCar,dribble:bDribble,keeper:bKeeper,tractor:bTractor,ducks:bDucks,pigeonup:bPigeonUp,kidsrun:bKidsRun,badminton:bBadminton,bend:bBend,zig:bZig,fork:z=>{},steps:bSteps,tanks:bTanks,antennas:bAntennas,chimneys:bChimneys};
 
 // 동전·스테이지 문
 const coinGeo=new THREE.CylinderGeometry(.5,.5,.1,28);coinGeo.rotateX(Math.PI/2);
@@ -2189,8 +2199,8 @@ const DOWN=new THREE.Vector3(0,-1,0);
 // v0.33: 대표님 "GPT 그림이랑 화풍이 너무 달라" → A안 시험: 날아가는 캐릭터도 GPT 그림(평소 뒷모습, 뒤돌아볼 때 앞모습). false로 바꾸면 공 모양 3D로 돌아감
 const ART_PILOT=true,ART_FILE=['penguin','tori','sora','seal','duck','panda','otter','owl','fox','chick','dog','hamster','tiger','gumiho'];
 /* v1.59 대표 「토리 엄마가 날려준다매 그 모션은 왜 없어?」→ 캐릭터 능력 4개(토리·펭귄·판다·여우) */
-const ABIL={7:'밤눈: 구름 속에서도 앞이 잘 보이고 조종이 그대로예요',1:'엄마가 출발할 때 힘껏 날려 줘요 (2초 부스터)',0:'땅에 닿아도 한 판에 한 번 통통 튀어 올라요',5:'통통한 몸으로 한 번 막아 줘요 (방패 1개)',8:'복슬 꼬리로 두 번 막아 줘요 (방패 2개)'};
-const BASIC_ONLY=ci=>false,NO_ACC=ci=>ci>=9; /* v1.58 새 캐릭터도 의상 12벌·윙슈트 그림 받음(11/28). 등 소품만 아직 없음 */ /* v1.58 새 캐릭터는 아직 기본 비행모자(서 있는 그림)만 있음 → 의상·소품·앉은 그림 대신 기본 그림 */
+const ABIL={3:'공 묘기: 축구공·놀이터 공은 코로 튕겨 내요',4:'꽥!: 비둘기·참새·오리가 비켜 가요',6:'조개 주머니: 동전을 더 멀리서 끌어와요',10:'보물 냄새: 황금 상자가 더 자주 나와요',11:'볼주머니: 동전을 1.3배 더 얻어요',12:'어흥 돌진: 부스터가 1.5배 오래가요',2:'천사 날개: 고도 게이지가 15% 천천히 줄어요',13:'아홉 꼬리: 출발 후 300m 동안 무적이에요',7:'밤눈: 구름 속에서도 앞이 잘 보이고 조종이 그대로예요',1:'엄마가 출발할 때 힘껏 날려 줘요 (2초 부스터)',0:'땅에 닿아도 한 판에 한 번 통통 튀어 올라요',5:'통통한 몸으로 한 번 막아 줘요 (방패 1개)',8:'복슬 꼬리로 두 번 막아 줘요 (방패 2개)'};
+const BASIC_ONLY=ci=>false,NO_ACC=ci=>false; /* v1.61 새 캐릭터 등 소품 생김 */ /* v1.58 새 캐릭터도 의상 12벌·윙슈트 그림 받음(11/28). 등 소품만 아직 없음 */ /* v1.58 새 캐릭터는 아직 기본 비행모자(서 있는 그림)만 있음 → 의상·소품·앉은 그림 대신 기본 그림 */
 const CORDER=[9,1,2,0,3,4,5,6,7,8,10,11,12,13]; /* 캐릭터 화면 순서: 기본 병아리 맨 앞, 구미호 맨 끝 */
 const ART_SZ={penguin:[183,266,182,252],tori:[197,272,190,258],sora:[194,271,191,257],seal:[175,266,176,252],duck:[174,266,172,253],panda:[179,266,179,252],otter:[173,267,175,252],owl:[183,257,183,257],fox:[182,284,199,273],chick:[191,257,191,257],dog:[172,257,172,257],hamster:[173,257,173,257],tiger:[189,257,189,257],gumiho:[201,257,201,257]}; // 뒤 w,h · 앞 w,h(px)
 function artPilot(P0,ci,outfit){if(BASIC_ONLY(ci))outfit='seat_00_basic'; /* v1.58 대표 「다 앉아있어야 된다니까」: 새 캐릭터도 앉은 그림 */const n=ART_FILE[ci]||'tori',sz=ART_SZ[n],H=outfit==='wingsuit'?1.02*1.45:1.02, /* v0.87 대표 윙슈트는 지금 캐릭터의 120% */dir='char/'+(outfit||'00_basic')+'/';P0.artH=H;
@@ -2560,7 +2570,7 @@ const kb={};addEventListener('keydown',e=>{kb[e.code]=1;if(e.code==='Space'){fir
 addEventListener('keyup',e=>{kb[e.code]=0;});
 function fireBoost(){const k=P.sk||{};if(state!=='play'||!(P.fN>0)||P.boost==='on'||P.skCd>0)return;P.fN--;P.skCd=.5;P.skUsed=1;
   if(k.f==='rise'){P.alt=Math.min(YH,P.alt+3.2);nudge(0,Math.max(0,Math.min(2.6,P.alt-P.ty)));P.inv=Math.max(P.inv,.4);popup('휙! 위로 ↑');SFX.up();skFx('rise');}
-  else{P.boost='on';P.alt=Math.min(YH,P.alt+1.5);P.bt=k.fs;SFX.boost();skFx('boost');}
+  else{P.boost='on';P.alt=Math.min(YH,P.alt+1.5);P.bt=k.fs*(save.ch===12?1.5:1);SFX.boost();skFx('boost');}
   try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}updSkillUI();}
 // dir +1 = 화면 왼쪽(월드 +x), -1 = 화면 오른쪽
 function fireDash(dir){const k=P.sk||{};if(state!=='play'||!(P.dN>0)||P.skCd>0)return;P.dN--;P.skCd=.35;P.skUsed=1;
@@ -2578,7 +2588,7 @@ function update(dt,ts){
   const boostOn=P.boost==='on';
   P.vz=Math.min(32,16+2.4*Math.min(s,6)+2*f)*(c.spd||1)*(P.z-runZ0<150?.85:1)+(boostOn?12:0); if(P.gustT>0&&!boostOn)P.vz*=1-.2*floatK(); /* v1.56 대표 「빨리 쭉 나가는 느낌 아니라고, 둥실거리는 느낌」→ 바람 타면 잠깐 살짝 느려지며(최대 0.8배) 둥실 뜬 느낌 */ /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
   if(P.bubT>0){P.bubT-=dt;P.vz*=.6;P.inFog=true;}
-  if(P.dizzy>0){P.dizzy-=dt;const w=Math.min(1,P.dizzy);P.tx=clamp(P.tx+Math.sin(ts*6.5)*8*dt*w,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+Math.cos(ts*4.7)*4.5*dt*w,YL,YH);} // v0.51 담배 연기 어지러움
+  if(P.dizzy>0){P.dizzy-=dt;const w=Math.min(1,P.dizzy);P.tx=clamp(P.tx+Math.sin(ts*6.5)*11*dt*w,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+Math.cos(ts*4.7)*6*dt*w,YL,YH);} // v0.51 담배 연기 어지러움
   P.wet=P.inFog&&save.ch!==7?Math.min(1,(P.wet||0)+dt*4):Math.max(0,(P.wet||0)-dt*.4);P.inFog=false; // v0.22 축축함: 수증기 안에서 차오르고 나오면 약 2.5초에 마름
   if($('wet'))$('wet').style.opacity=Math.min(.98,P.wet*1.3).toFixed(2); /* 「아직 잘 보이는데?」→ 들어가자마자(0.25초) 진해지게 */ /* v1.60 대표 「장애물이 있는지 잘 안 보이게, 그래야 부엉이 스킬이 메리트」 */
   const k=1-Math.exp(-(c.follow*.65*(1-.45*P.wet)+(P.dashT>0?28:0))*dt),ox=P.x,oy=P.y;if(P.dashT>0)P.dashT-=dt;if(P.skCd>0)P.skCd-=dt;{const sk=P.sk||{};if(sk.fn&&P.fN<sk.fn&&P.boost!=='on'){P.fT=(P.fT||0)+dt;if(P.fT>=skCD(sk)){P.fT=0;P.fN++;if(P.boost!=='on')P.boost='ready';}}if(sk.d&&P.dN<sk.d){P.dT=(P.dT||0)+dt;if(P.dT>=dashCD(sk)){P.dT=0;P.dN++;}}if(sk.fn||sk.d)updSkillUI();}
@@ -2587,21 +2597,22 @@ function update(dt,ts){
   P.sx+=(clamp((P.tx-P.x)/2.5,-1,1)-P.sx)*Math.min(1,dt*10);P.sy+=(clamp((P.ty-P.y)/2.5,-1,1)-P.sy)*Math.min(1,dt*10);
   const z0=P.z;P.z+=P.vz*dt;
   // 고도: 가만두면 천천히 내려감, 바람 기둥 안에서는 다시 차오름
-  const sink=(.32+.06*Math.min(s,6)+.08*f)*c.glide*(P.z-runZ0<150?.7:1)*(1+.35*P.wet)*(P.bubT>0?2.2:1);
+  const sink=(save.ch===2?.85:1)*(.32+.06*Math.min(s,6)+.08*f)*c.glide*(P.z-runZ0<150?.7:1)*(1+.35*P.wet)*(P.bubT>0?2.2:1);
   if(P.inUp){P.alt=Math.min(YH,P.alt+6.5*c.up*dt);} /* v1.56 위로 미는 힘 없앰: 고도 게이지만 채워서 내가 조종한 높이 그대로 */
   else P.alt-=sink*dt;
   if(boostOn)P.alt=Math.min(YH,P.alt+1.5*dt);
   if(P.ty>P.alt)nudge(0,P.alt-P.ty);
   if(P.alt<2.6&&!P.inUp&&P.z-runZ0>60)warn('고도가 낮아요! 바람을 찾아요');
-  if(P.y<.5){if(save.ch===0&&!P.bounced){P.bounced=1;P.y=.55;P.ty=Math.min(YH,4.2);P.alt=Math.max(P.alt,Math.min(YH,4.6));P.inv=Math.max(P.inv,1);P.shake=.25;comboEnd();popup('뽀글이가 통통 튀어 올랐어요!');SFX.shield();}else{crash(null,'땅에 내려앉았어요');return;}}
+  if(P.y<.5){if(save.ch===0&&!P.bounced){P.bounced=1;P.y=.55;P.ty=Math.min(YH,4.2);P.alt=Math.max(P.alt,Math.min(YH,4.6));P.inv=Math.max(P.inv,1);P.shake=.25;comboEnd();popup('뽀글이가 통통 튀어 올랐어요!',1);SFX.shield();}else{crash(null,'땅에 내려앉았어요');return;}}
   P.inUp=false;
-  if(P.momT>0){P.momT+=dt;const h=$('momHand'),u=P.momT;if(u>=.42&&!P.momB&&P.boost!=='on'){P.momB=P.boost;P.boost='on';P.bt=2;P.alt=Math.min(YH,P.alt+1.2);P.shake=.15;popup('엄마가 힘껏 날려 줬어요!');SFX.boost();updSkillUI();}
+  if(P.momT>0){P.momT+=dt;const h=$('momHand'),u=P.momT;if(u>=.42&&!P.momB&&P.boost!=='on'){P.momB=P.boost;P.boost='on';P.bt=2;P.alt=Math.min(YH,P.alt+1.2);P.shake=.15;popup('엄마가 힘껏 날려 줬어요!',1);SFX.boost();updSkillUI();}
     if(h&&model){/* v1.59 대표 「이 영상 첫 부분처럼」: 1인칭으로 오른쪽 아래에서 팔이 비스듬히 올라와 손끝으로 꼬리를 집음 → 앞으로 휙 밀며 놓음(부스터) → 활짝 편 손바닥이 오른쪽 아래로 내려가며 사라짐 */
       const o=$('momOpen'),v=model.position.clone().project(camera),r=cv.getBoundingClientRect(),sx=r.left+(v.x+1)/2*r.width,sy=r.top+(1-v.y)/2*r.height,H=Math.min(innerHeight*.42,innerWidth*.8),W=H*244/520;
       if(u<.42){const a=Math.min(1,u/.3),e=1-Math.pow(1-a,3),t=u>.3?(u-.3)/.12:0;
         h.style.width=W+'px';h.style.left=(sx-.87*W+(1-e)*H*.75)+'px';h.style.top=(sy-.2*H+(1-e)*H*.95-t*H*.12)+'px';h.style.transform='scale('+(1-.12*t).toFixed(3)+') rotate('+(-18+e*10).toFixed(1)+'deg)';h.style.opacity=e.toFixed(2);if(o)o.style.opacity=0;}
-      else{h.style.opacity=0;if(o){const t=Math.min(1,(u-.42)/.55),q=t*t,OH=H*1.05,OW=OH*283/520;o.style.width=OW+'px';o.style.left=(sx-.5*OW+H*.05+q*H*.7)+'px';o.style.top=(sy-.35*OH-H*.1+q*H*.9)+'px';o.style.transform='rotate('+(-14+q*18).toFixed(1)+'deg)';o.style.opacity=(t<.15?t/.15:1-Math.max(0,(t-.55)/.45)).toFixed(2);}}}
+      else{if(o)o.style.opacity=0;/* v1.62 대표 「날린 뒤 왜 손을 다 펴? 그대로 날리면 되는데」: 집은 손 모양 그대로 앞으로 살짝 밀고 내려가며 사라짐 */const t=Math.min(1,(u-.42)/.55),q=t*t;h.style.left=(sx-.87*W+q*H*.45)+'px';h.style.top=(sy-.2*H-H*.12+q*H*1.0)+'px';h.style.transform='scale('+(.88-.1*q).toFixed(3)+') rotate('+(-8+q*16).toFixed(1)+'deg)';h.style.opacity=(1-Math.max(0,(t-.35)/.65)).toFixed(2);}}
     if(u>1){P.momT=0;if(h)h.style.opacity=0;const o=$('momOpen');if(o)o.style.opacity=0;}}
+  if(!P.gmEnd&&save.ch===13&&P.z-runZ0>=300){P.gmEnd=1;popup('구미호 무적 끝! 이제 조심해요',1);}
   if(boostOn){P.bt-=dt;if(P.bt<=0){P.boost=P.fN>0?'ready':(P.momB?(P.momB==='ready'?'used':P.momB):'used');P.momB=0;$('skfx').className='';updSkillUI();}}
   if(P.gustT>0)P.gustT-=dt;if(P.magT>0)P.magT-=dt;if(P.comboT>0){P.comboT-=dt;if(P.comboT<=0)comboEnd();}if(P.inv>0)P.inv-=dt;if(P.cheer>0)P.cheer-=dt;if(P.lookT>0)P.lookT-=dt;
   tutorial(dt);
@@ -2611,19 +2622,19 @@ function update(dt,ts){
   // 움직이는 장애물
   for(const o of items)if(o.upd&&o.zMin-60<P.z)o.upd(ts,dt);
   // 충돌·아슬아슬·동전
-  const safe=P.inv>0||boostOn; /* v1.19 대표 「무적모드는 없음」: 시험용 무적(?god) 삭제 */
+  const safe=P.inv>0||boostOn||(save.ch===13&&P.z-runZ0<300); /* v1.61 대표 「구미호는 300미터 무적」 */ /* v1.19 대표 「무적모드는 없음」: 시험용 무적(?god) 삭제 */
   /* v1.56 대표 「안 부딪혔는데 쾅 되지 않는지」: 둥실로 비행기 그림이 뜬 만큼 판정 높이도 같이 올림(그림과 판정이 어긋나지 않게) */
   const FO=.6*floatK()+Math.sin(performance.now()/200)*.08*floatK();P.y+=FO;
   for(const o of items){
     if(o.t==='gift'){if(o.done)continue;const tt=performance.now()/300,sw=Math.sin(tt*o.spd/3.3+o.ph);o.x=o.x0+sw*o.amp;o.m.position.x=o.x;o.m.position.y=o.y+Math.sin(tt)*.18;o.pp.userData.pv.scale.setScalar(1+Math.sin(tt*1.6)*.06);o.pp.userData.pv.rotation.z=-Math.cos(tt*o.spd/3.3+o.ph)*.22;if(o.z<P.z-1){o.m.visible=false;o.done=true;continue;}
       if(Math.abs(o.z-P.z)<1.2&&Math.hypot(P.x-o.x,P.y-o.m.position.y)<1.5)giftOpen(o);continue;}
-    if(o.t==='coin'){if(!o.m.visible)continue;if(o.m.position.z<P.z-.5){o.m.visible=false;continue;}const mr=(boostOn||P.magT>0)?5:c.magnet,dz=o.m.position.z-P.z;
+    if(o.t==='coin'){if(!o.m.visible)continue;if(o.m.position.z<P.z-.5){o.m.visible=false;continue;}const mr=(boostOn||P.magT>0)?5:c.magnet*(save.ch===6?1.6:1),dz=o.m.position.z-P.z;
       if(dz<6&&dz>-1&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<mr)o.m.position.lerp(V.set(P.x,P.y,P.z),.35);
-      if(Math.abs(o.m.position.z-P.z)<.9&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<.95){o.m.visible=false;P.coins+=comboAdd();SFX.coin();}
+      if(Math.abs(o.m.position.z-P.z)<.9&&Math.hypot(P.x-o.m.position.x,P.y-o.m.position.y)<.95){o.m.visible=false;{const v=comboAdd();P.coins+=v;if(save.ch===11){P.hamAcc=(P.hamAcc||0)+v*.3;while(P.hamAcc>=1){P.coins++;P.hamAcc--;}}}SFX.coin();}
       continue;}
     if(o.t==='up'){if(o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.x-o.x)<o.r+.55&&P.y<o.y+o.r+.55){P.inUp=true;if(!o.entered){o.entered=true;P.winds++;P.alt=Math.min(YH,P.alt+1.5);P.shake=Math.max(P.shake,.08);P.gustT=GUST; /* 바람 줄기(뒤로 휙)는 빠른 느낌이라 뺌 */ /* v1.56 대표 「바람 탈 때 갑자기 위로 향하면 조종에 방해」→ 위로 미는 힘 없앰(고도 게이지만 채움) */if(Math.random()<.6)P.lookT=1.2;if(P.tut===1)showHint('좋아요! 바람을 타고 둥실~ 떠 있어요');else popup('바람 타고 둥실~');SFX.up();}}continue;}
     if(o.t==='fog'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn('앞에 구름!');}
-      if(P.z>=o.zMin&&P.z<=o.zMax&&Math.hypot(P.x-o.x,P.y-o.y)<o.r+.4){P.inFog=true;if(P.fogAt<0)P.fogAt=P.z;if(!o.entered){o.entered=true;if(save.ch===7)popup('부엉이는 구름 속에서도 잘 보여요!');else popOnce('구름 속이라 앞이 뿌옇고 조종이 둔해져요');}}continue;}
+      if(P.z>=o.zMin&&P.z<=o.zMax&&Math.hypot(P.x-o.x,P.y-o.y)<o.r+.4){P.inFog=true;if(P.fogAt<0)P.fogAt=P.z;if(!o.entered){o.entered=true;if(save.ch===7)popOnce('부엉이는 구름 속에서도 잘 보여요!',1); /* v1.61 대표 「부엉이 문구는 처음 한 번만」 */else popOnce('구름 속이라 앞이 뿌옇고 조종이 둔해져요');}}continue;}
     if(o.t==='side'){if(!o.warned&&o.zMin>P.z&&o.zMin-P.z<P.vz*1.3){o.warned=true;warn(o.dir>0?'← 옆바람!':'옆바람! →');}
       if(P.z>=o.zMin&&P.z<=o.zMax&&Math.abs(P.y-o.yc)<o.hh+.3)nudge(o.dir*o.force*(save.sel<5?2.2:(c.glide<=.8?.5:1))*dt,0);continue;} // v0.30: 대표님 "그 전 비행기들은 옆바람 영향을 많이" → 1~5번 비행기는 2.2배로 밀림
     if(o.t==='obs'&&o.m.visible&&o.zMax<P.z-.6)o.m.visible=false;
@@ -2638,7 +2649,9 @@ function update(dt,ts){
       if(Math.hypot(ex/(q.r+HX+NEAR),ey/(q.r+HY+NEAR),ez/(q.r+HZ))<1)r=Math.max(r,1);}
     if(r<2&&o.custom)r=Math.max(r,o.custom());
     if(r===2){o.hitF=true;if(safe)continue;
-      if(P.shield>0){P.shield--;P.inv=1.3;comboEnd();popup(save.ch===5?'판이가 몸으로 막았어요!':save.ch===8?'여울이 꼬리가 막았어요!':'방패가 막았어요!');SFX.shield();P.shake=.3;continue;}
+      /* v1.61 대표 「나머지 6마리 능력 오케이」 */ if(save.ch===3&&o.name==='공'){P.inv=Math.max(P.inv,.5);popup('몽돌이 코로 공을 튕겼어요!',1);SFX.shield();continue;}
+      if(save.ch===4&&/비둘기|참새|오리 행렬/.test(o.name)){P.inv=Math.max(P.inv,.5);popup('꽥! 새들이 비켜 갔어요',1);SFX.shield();continue;}
+      if(P.shield>0){P.shield--;P.inv=1.3;comboEnd();popup(save.ch===5?'판이가 몸으로 막았어요!':save.ch===8?'여울이 꼬리가 막았어요!':'방패가 막았어요!',save.ch===5||save.ch===8);SFX.shield();P.shake=.3;continue;}
       crash(msg||o.name);return;}
     if(r===1)o.nearF=true;
   }
@@ -2671,10 +2684,10 @@ function seenOnce(k){save.txt=save.txt||{};if(save.txt[k])return false;save.txt[
 function thumb(n,px){const A=ATL[n],d=document.createElement('div');d.className='thumb';if(!A){d.classList.add('emo');d.textContent=n;return d;}
   const sc=px/Math.max(A[3],A[4]);d.style.cssText='width:'+Math.round(A[3]*sc)+'px;height:'+Math.round(A[4]*sc)+'px;background:url(atlas/a'+A[0]+'.webp?v=151) '+(-A[1]*sc)+'px '+(-A[2]*sc)+'px/'+(A[5]*sc)+'px '+(A[6]*sc)+'px no-repeat';return d;}
 let warnS=0;
-function popOnce(s){if(seenOnce('p:'+s))popup(s);}
+function popOnce(s,sk){if(seenOnce('p:'+s))popup(s,sk);}
 function warn(s){if(!seenOnce('w:'+s)){if(warnS<=0){SFX.warn();warnS=1;}return;}warnOld(s);}
 function warnOld(s){const w=$('warn');if(w.textContent!==s)w.textContent=s;if(warnT<=0)SFX.warn();w.style.opacity=1;warnT=1;}
-function popup(s){const el=$('pop');el.textContent=s;el.style.opacity=1;el.style.transform='translateX(-50%) scale(1.15)';popT=.7;
+function popup(s,sk){const el=$('pop');el.classList.toggle('sk',!!sk);if(sk)el.innerHTML=s.split(' ').map(w=>'<i>'+w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])+'</i>').join('');else el.textContent=s; /* v1.63 대표 「스킬 글씨는 색상 다르게」 */el.style.opacity=1;el.style.transform='translateX(-50%) scale(1.15)';popT=.7;
   setTimeout(()=>el.style.transform='translateX(-50%) scale(1)',90);}
 // v0.65 새 맵 오픈 포스터 + 축하 폭죽. 처음으로 새 맵에 들어갈 때 게임을 잠깐 멈추고 보여 줌
 // v0.66 대표님 "포스터엔 빈 비행기만, 그 위에 내가 고른 캐릭터를 올려" → 지금 캐릭터·옷의 뒷모습 그림을 포스터 비행기 위에 얹음
@@ -2700,8 +2713,8 @@ function newMapOpen(s){const S=STG(s);if(!S.card||!$('poster').hidden)return;con
   const go=()=>{if(done)return;done=true;el.hidden=true;el.onclick=null;cancelAnimationFrame(PFX);PFX=null;state=prev==='poster'?'play':prev;};
   setTimeout(()=>{el.onclick=go;},700);setTimeout(go,7000);}
 function stageBanner(s,sub){$('bnSt').textContent='STAGE '+(s+1);$('bnName').textContent=stageName(s);$('bnSub').textContent=sub||STG(s).sub;
-  const cd=STG(s).card,im=$('bnImg');if(cd){im.src=cd;im.hidden=false;}else im.hidden=true;
-  $('banner').className='show';bannerT=cd?3.2:2.2;}
+  const im=$('bnImg');im.hidden=true; /* v1.63 대표 「맵 시작할 때 포스터랑 제목 때문에 방해돼」: 그림 빼고 위쪽에 작게, 짧게 */
+  $('banner').className='show';bannerT=1.8;}
 
 // ---------- 카메라 ----------
 const tmpC=new THREE.Color();
@@ -2716,9 +2729,9 @@ function place(ts,dt){
   camera.position.lerp(V.set(P.x*.85,P.y-(model.userData.ply||0)+(PORT?2.4:1.5),P.z-back),.2);windStreakUpd(dt); /* v1.56 바람 슝: 비행기가 앞으로 튀어 나가 보이게 카메라가 살짝 뒤처짐 */
   if(P.shake>0){camera.position.x+=rnd(-1,1)*P.shake*.5;camera.position.y+=rnd(-1,1)*P.shake*.5;P.shake=Math.max(0,P.shake-dt);}
   camera.lookAt(P.x*.9,P.y-(model.userData.ply||0)+(PORT?1.6:.3),P.z+14);
-  {const gf=(PORT?70:60)+(state==='play'&&P.gustT>0?0:0);if(Math.abs(camera.fov-gf)>.01){camera.fov+=(gf-camera.fov)*Math.min(1,dt*7);camera.updateProjectionMatrix();}}
+  {const dw=state==='play'&&P.dizzy>0?Math.min(1,P.dizzy):0;const gf=(PORT?70:60)+(state==='play'&&P.gustT>0?0:0); /* v1.63 대표 「빨라지는 거 같은데」: 시야 넓힘 울렁 뺌 */if(Math.abs(camera.fov-gf)>.01){camera.fov+=(gf-camera.fov)*Math.min(1,dt*7);camera.updateProjectionMatrix();}}
   {const tg=state==='play'&&save.tilt!==false?-clamp(P.bank,-.3,.3)/.3*.087:0;CAMROLL+=(tg-CAMROLL)*Math.min(1,dt*5);if(Math.abs(CAMROLL)>.0005)camera.rotateZ(CAMROLL);} /* v1.53 대표 「좌우 움직일 때 화면이 전체적으로 기우는 건」: 비행기 따라 화면 최대 5도 기울기, 부드럽게 돌아옴(설정에서 끔) */
-  {const w=state==='play'&&P.dizzy>0?Math.min(1,P.dizzy):0;if(w)camera.rotateZ(Math.sin(ts*2.6)*.22*w);const fl=w?'blur('+(1.6*w).toFixed(2)+'px) hue-rotate('+Math.round(Math.sin(ts*3)*50*w)+'deg)':'';if(cv.style.filter!==fl)cv.style.filter=fl;}
+  {const w=state==='play'&&P.dizzy>0?Math.min(1,P.dizzy):0;if(w)camera.rotateZ((Math.sin(ts*2.6)*.34+Math.sin(ts*5.3)*.1)*w);const fl=w?'blur('+(2.6*w).toFixed(2)+'px) hue-rotate('+Math.round(Math.sin(ts*3)*80*w)+'deg) saturate('+(1+.6*w).toFixed(2)+')':'';if(cv.style.filter!==fl)cv.style.filter=fl;const dz=document.getElementById('dz');if(dz){dz.style.opacity=w?(.55*w).toFixed(2):'0';if(w)dz.style.transform='rotate('+((ts*70)%360).toFixed(0)+'deg) scale('+(1.15+Math.sin(ts*2.2)*.08).toFixed(2)+')';}} /* v1.63 대표 「담배연기 들어가면 더 어지럽게」: 화면 빙글 + 소용돌이 */
   const S=STG(stageOf(P.z));tmpC.setHex(S.sky);skyNow.lerp(tmpC,Math.min(1,dt*1.5));scene.fog.color.copy(skyNow);
   skyTop.copy(skyNow).lerp(tmpC.setHex(S.light<.85?0x1c2550:0x4f8fd6),.55);
   hemi.intensity+=(.42*S.light-hemi.intensity)*Math.min(1,dt*1.5);sun.intensity+=((S.light<.85?.3:.68*S.light)-sun.intensity)*Math.min(1,dt*1.5);
@@ -2774,8 +2787,8 @@ function fillShop(id,msg){const box=$(id),i=nextCraft();box.innerHTML='';
     box.append(b);}}
 function start(s0){audioInit();reset(s0,true);P.t0=performance.now();runStartSt=s0+1;state='play';drag=null;tapOK=false;show(null);P.sk=skOf(save.sel);P.fN=P.sk.fn||0;P.dN=P.sk.d||0;P.fT=0;P.dT=0;skUI='';$('skfx').className='';P.boost=P.fN?'ready':'none';P.skCd=0;P.dashT=0;P.skUsed=0;P.skShown=0;P.combo=0;P.comboT=0;P.comboMax=0;P.magT=0;$('combo').hidden=true;P.skG=(P.fN||P.dN)&&((save.skSeen||{})[save.sel]||0)<1?0:-1;updSkillUI(); // v0.29: 대표님 "부스터는 10번째 비행기부터"
   $('hint').hidden=true;P.tut=save.tutDone?3:0;P.tutT=1.6;{const ni=nextCraft();P.buyTold=ni===null||save.coins>=CRAFTS[ni].cost;}
-  P.bounced=0;P.momT=save.ch===1?.01:0;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}P.momB=0;if(save.ch===5)P.shield+=1;if(save.ch===8)P.shield+=2;
-  stageBanner(s0,(s0>0?'여기서부터 이어해요!':STG(s0).sub)+(P.shield>0?' · 🛡️ 방패 '+P.shield+'개':''));bannerT=STG(s0).card?3.2:1.5;SFX.ui();}
+  P.bounced=0;P.hamAcc=0;P.momT=save.ch===1?.01:0;P.gmEnd=save.ch===13?0:1;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}P.momB=0;if(save.ch===5)P.shield+=1;if(save.ch===8)P.shield+=2;
+  stageBanner(s0,(s0>0?'여기서부터 이어해요!':STG(s0).sub)+(P.shield>0?' · 🛡️ 방패 '+P.shield+'개':''));bannerT=1.8;SFX.ui();}
 // v0.31: 판 기록(측정). 판마다 거리·먹은 동전·시간 등을 저장 → 대표님 20판 평균으로 가격을 같은 비율로 조정
 const RKEY='paperflight_runs';
 function runsGet(){try{const a=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
@@ -2899,7 +2912,7 @@ function charThumb(i){if(THUMB[i])return THUMB[i];
 const OUTFITS=[{name:'기본 비행모자',dir:'00_basic',open:1},{name:'가죽 항공 점퍼',dir:'01_leather',star:100},{name:'기장 제복',dir:'02_captain',star:200},{name:'악단 제복',dir:'03_band',star:300},{name:'해군 정복',dir:'04_navy',star:400},
   {name:'비밀 의상',dir:'05_secret_coat',secret:1},{name:'왕',dir:'06_king',ev:'한글날'},{name:'교복',dir:'07_school',star:100},{name:'한복',dir:'08_hanbok',ev:'명절'},{name:'축구 (홈)',dir:'09_soccer_home',ev:'월드컵'},{name:'축구 (원정)',dir:'09b_soccer_away',ev:'월드컵'},
   {name:'국군',dir:'10_soldier',ev:'국군의 날'},{name:'광복절 만세',dir:'11_independence',ev:'광복절'}]; // v0.35: 상시 옷 별 값(★), ev=기념일 이벤트 한정(색깔 별, 다음 단계) // 확정 6벌 + 새 의상(가격은 대표님께 여쭤 정함). 비밀 의상(검은 장코트+흰 머리띠)은 목표 달성으로만
-const ACC_STAR=50;const ACC_NAME=['물고기','큐피드 활','천사 날개','비치볼','연잎','대나무','조개','지도','단풍잎']; // CHARS 순서
+const ACC_STAR=50;const ACC_NAME=['물고기','큐피드 활','천사 날개','비치볼','연잎','대나무','조개','지도','단풍잎','달걀 껍데기','뼈다귀','해바라기씨','곶감','여우 구슬']; /* v1.61 대표 「오케이」 */ // CHARS 순서
 if(!Array.isArray(save.outOwned))save.outOwned=[];if(!Array.isArray(save.accOwned))save.accOwned=[];
 const outOwned=i=>!!(OUTFITS[i]&&(OUTFITS[i].open||save.outOwned.includes(i)));
 const accOwned=ci=>save.accOwned.includes(ci);
@@ -2908,7 +2921,7 @@ if(!(save.outfit>=0&&outOwned(save.outfit)))save.outfit=0;if(save.acc&&!accOwned
 const artSrc=(ci,o,acc,back)=>'char/'+(BASIC_ONLY(ci)?'00_basic':OUTFITS[o].dir)+'/'+ART_FILE[ci]+'_'+(back?'back':'front')+'.png';
 const accSrc=ci=>'char/acc_only/'+ART_FILE[ci]+'.png';
 // 소품 자리(서 있는 그림 270px 기준 px): [소품 높이, 서 있을 때 발끝에서 소품 가운데까지, 좌우, 앉았을 때 바닥에서 소품 가운데까지] — 대표님 확인(11/24): 어깨 아래 등 가운데, 앉아도 엉덩이에 안 닿게, 너무 작지 않게
-const ACC_POS={tori:[120,112,8,102],sora:[100,115,0,102],penguin:[110,110,0,100],seal:[120,108,0,98],duck:[115,108,0,98],panda:[125,110,0,100],otter:[115,108,0,98],owl:[110,106,0,96],fox:[145,110,0,100]};
+const ACC_POS={tori:[120,112,8,102],sora:[100,115,0,102],penguin:[110,110,0,100],seal:[120,108,0,98],duck:[115,108,0,98],panda:[125,110,0,100],otter:[115,108,0,98],owl:[110,106,0,96],fox:[145,110,0,100],chick:[115,106,0,96],dog:[118,106,0,96],hamster:[105,100,0,90],tiger:[115,106,0,96],gumiho:[100,110,0,100]};
 // v0.37: 대표님 "앉아서 비행기를 양손으로 잡고 있어야지" → 날 때는 앉은 그림(sit_<의상>). 앉은 그림이 아직 없는 의상은 그 의상의 서 있는 그림
 const SIT_DIRS=['00_basic','01_leather','02_captain','03_band','04_navy','05_secret_coat','06_king','07_school','08_hanbok','09_soccer_home','09b_soccer_away','10_soldier','11_independence']; // v0.38: 의상 13벌+등 소품 앉은 그림 모두 받음
 const pilotDir=()=>{const d=OUTFITS[save.outfit].dir;return SIT_DIRS.includes(d)?'seat_'+d:d;};
