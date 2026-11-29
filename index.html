@@ -89,6 +89,13 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 /* v1.24 대표 「버튼 위치는 유저가 정할 수 있는 창」·「상점 뒤로가기 버튼」 */
 .shead{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-18px -18px 0;padding:14px 18px 8px;background:var(--paper);border-radius:15px 15px 0 0}
 .card.arcade .shead{background:#1d2340}
+/* v1.64 대표 「기록 코드 먼저 만들어」: 주소 바뀌어도·폰 바꿔도 기록 옮기기 */
+.mvbtns{display:flex;flex-direction:column;gap:6px}.card .setrow .mvbtns button.small{width:150px}
+#mvBox{position:fixed;inset:0;z-index:90;background:rgba(20,18,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#mvBox[hidden]{display:none}#mvBox .mvcard{background:#fff;border:3px solid var(--nv,#2c2a33);border-radius:18px;padding:16px;width:min(92vw,420px);box-shadow:0 4px 0 var(--nv,#2c2a33)}
+#mvBox b{display:block;font-family:var(--display);font-size:22px;margin-bottom:6px}#mvBox p{font-size:14px;line-height:1.5;margin:0 0 8px;white-space:pre-line}
+#mvBox textarea{width:100%;height:110px;font-size:12px;border:2px solid #d8d2c4;border-radius:10px;padding:8px;box-sizing:border-box;word-break:break-all}
+#mvBox .mvrow{display:flex;gap:8px;margin-top:10px}#mvBox .mvrow button{flex:1}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed #d8d2c4}.setrow span{font-size:15px}.card .setrow button.small{flex:none;width:150px}
 .card .shead button.small{width:auto;flex:none;padding:6px 14px;margin:0}
 .card.arcade #bBackTop{background:#fff;color:#1d2340;border-color:#0d1020}
@@ -369,7 +376,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.63 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.64 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -402,10 +409,12 @@ h2.sec{font-size:18px;margin:2px 0 0}
     <div class="setrow"><span>그래픽</span><button id="bGfx" class="ghost small" type="button">그래픽 보통</button></div>
     <div class="setrow"><span>화면 기울기</span><button id="bTilt" class="ghost small" type="button">기울기 켬</button></div>
     <div class="setrow"><span>기술 버튼 위치</span><button id="bPos" class="ghost small" type="button">🎮 바꾸기</button></div>
+    <div class="setrow"><span>내 기록 옮기기</span><span class="mvbtns"><button id="bMvOut" class="ghost small" type="button">📋 코드 복사</button><button id="bMvIn" class="ghost small" type="button">📥 코드 넣기</button></span></div>
     <button id="bSetBack" class="ghost" type="button">돌아가기</button>
   </div>
 </div>
 
+<div id="mvBox" hidden><div class="card mvcard"><b id="mvTit">내 기록 코드</b><p id="mvMsg"></p><textarea id="mvTxt" spellcheck="false" autocomplete="off"></textarea><div class="mvrow"><button id="mvOk" type="button">확인</button><button id="mvNo" class="ghost" type="button">닫기</button></div></div></div>
 <div class="screen sb" id="chars" hidden>
   <div class="card">
     <div class="shead"><h2>캐릭터 · 의상</h2><button id="cBackTop" class="ghost small" type="button">← 뒤로</button></div>
@@ -475,7 +484,7 @@ function windStreaks(){if(!WTEX){const c=document.createElement('canvas');c.widt
     const sd=Math.random()<.5?-1:1,ox=sd*rnd(.7,2.6),oy=rnd(-.7,1.5);m.userData={ox,oy,rz:rnd(4,10),t:-i*.035,life:rnd(.45,.7)};m.position.set(P.x+ox,P.y+oy,P.z+m.userData.rz);scene.add(m);WSTK.push(m);}}
 function windStreakUpd(dt){for(let i=WSTK.length-1;i>=0;i--){const m=WSTK[i],u=m.userData;u.t+=dt;m.position.x=P.x+u.ox;m.position.y=P.y+u.oy;if(u.t<0){m.position.z=P.z+u.rz;continue;}u.rz-=30*dt;m.position.z=P.z+u.rz;m.material.opacity=Math.sin(Math.min(1,u.t/u.life)*Math.PI)*.9;
   if(u.t>=u.life){scene.remove(m);m.geometry.dispose();m.material.dispose();WSTK.splice(i,1);}}}
-function store(){try{save.ownedId=save.owned.map(i=>CRAFTS[i]&&CRAFTS[i].id).filter(Boolean);save.selId=CRAFTS[save.sel]&&CRAFTS[save.sel].id;}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+let mvLock=false;function store(){if(mvLock)return;try{save.ownedId=save.owned.map(i=>CRAFTS[i]&&CRAFTS[i].id).filter(Boolean);save.selId=CRAFTS[save.sel]&&CRAFTS[save.sel].id;}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 // v0.44: 대표님 "별 아이콘 그림도 게임에 넣어" → 화면 글자 속 ★를 별 동전 그림(ui/star_orange.png, 챗GPT)으로 자동 바꿈. 파랑·빨강은 나중에 이벤트 별용
 const STAR_IMG='ui/star_orange.png';
 function starify(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('★')&&!(n.parentNode&&/^(SCRIPT|STYLE|TITLE)$/.test(n.parentNode.nodeName))?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);
@@ -2891,6 +2900,22 @@ function btnPosOpen(){const E=$('btnpos'),cur=save.btnPos||defBtnPos(),pos={b:cu
   $('bpReset').onclick=()=>{const d0=defBtnPos();pos.b=d0.b;pos.d=d0.d;put();SFX.ui();};
   $('bpSave').onclick=()=>{const d0=defBtnPos(),same=k=>Math.abs(pos[k][0]-d0[k][0])<.01&&Math.abs(pos[k][1]-d0[k][1])<.01;save.btnPos=same('b')&&same('d')?null:pos;store();applyBtnPos();SFX.ui();E.hidden=true;popup('버튼 위치를 저장했어요');};}
 $('bPos').onclick=()=>{audioInit();SFX.ui();btnPosOpen();};
+/* v1.64 기록 옮기기: 코드 = PF1. + base64(저장 JSON) + . + 확인 숫자(잘못 붙여넣기 막기) */
+function mvSum(t){let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h.toString(36);}
+function mvMake(){store();const d=JSON.stringify({v:1,s:localStorage.getItem(KEY)||'',r:localStorage.getItem(RKEY)||'[]'});const b=btoa(unescape(encodeURIComponent(d)));return 'PF1.'+b+'.'+mvSum(b);}
+function mvRead(c){c=(c||'').replace(/\s+/g,'');const m=/^PF1\.([A-Za-z0-9+/=]+)\.([a-z0-9]+)$/.exec(c);if(!m||mvSum(m[1])!==m[2])return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));const sv=JSON.parse(o.s);if(!sv||typeof sv!=='object'||!Array.isArray(sv.owned))return null;return o;}catch(e){return null;}}
+function mvOpen(mode){const B=$('mvBox'),T=$('mvTxt');B.hidden=false;B.dataset.m=mode;$('mvOk').hidden=false;
+  if(mode==='out'){$('mvTit').textContent='📋 내 기록 코드';T.value=mvMake();T.readOnly=true;$('mvMsg').textContent='이 코드를 복사해서 새 폰(또는 새 주소)의 설정 → 「코드 넣기」에 붙여 넣으면 코인·비행기·캐릭터·의상이 그대로 옮겨져요.';$('mvOk').textContent='복사하기';}
+  else{$('mvTit').textContent='📥 기록 코드 넣기';T.value='';T.readOnly=false;$('mvMsg').textContent='복사해 둔 코드를 아래에 붙여 넣어 주세요.\n⚠ 지금 이 폰의 기록은 코드 속 기록으로 바뀌어요.';$('mvOk').textContent='기록 넣기';setTimeout(()=>T.focus(),50);}}
+$('bMvOut').onclick=()=>{audioInit();SFX.ui();mvOpen('out');};$('bMvIn').onclick=()=>{audioInit();SFX.ui();mvOpen('in');};
+$('mvTxt').oninput=()=>{const B=$('mvBox');if(B.dataset.c==='1'){B.dataset.c='';$('mvOk').textContent='기록 넣기';}};$('mvNo').onclick=()=>{SFX.ui();$('mvBox').hidden=true;$('mvBox').dataset.c='';};
+$('mvOk').onclick=async()=>{const B=$('mvBox'),T=$('mvTxt');
+  if(B.dataset.m==='out'){let ok=false;try{await navigator.clipboard.writeText(T.value);ok=true;}catch(e){}if(!ok){T.focus();T.select();try{ok=document.execCommand('copy');}catch(e){}}
+    $('mvMsg').textContent=ok?'✅ 복사됐어요! 새 곳의 「코드 넣기」에 붙여 넣으세요.':'코드를 길게 눌러 전체 선택 → 복사해 주세요.';SFX.ui();return;}
+  const o=mvRead(T.value);if(!o){B.dataset.c='';$('mvOk').textContent='기록 넣기';$('mvMsg').textContent='❌ 코드가 맞지 않아요. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.';return;}
+  if(B.dataset.c!=='1'){B.dataset.c='1';$('mvOk').textContent='정말 바꾸기';$('mvMsg').textContent='한 번 더 누르면 이 폰의 기록이 코드 속 기록으로 바뀌어요.';return;}
+  B.dataset.c='';mvLock=true;try{localStorage.setItem(KEY,o.s);localStorage.setItem(RKEY,o.r||'[]');}catch(e){mvLock=false;$('mvMsg').textContent='저장하지 못했어요. 다시 해 주세요.';return;}
+  $('mvMsg').textContent='✅ 기록을 옮겼어요! 게임을 다시 불러와요.';$('mvOk').hidden=true;setTimeout(()=>location.reload(),900);};
 /* v1.25 대표 「상점 같은 데선 안 보이게, 게임 설정에서 진행」: 감도·소리·그래픽·버튼 위치를 「⚙ 설정」 창 하나로 */
 $('bSet').onclick=()=>{audioInit();SFX.ui();state='settings';show('settings');};$('bSetBack').onclick=menu;
 $('bBackTop').onclick=()=>$('bBack').click();$('cBackTop').onclick=()=>$('cBack').click();
